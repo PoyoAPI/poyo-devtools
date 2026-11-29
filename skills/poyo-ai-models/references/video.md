@@ -1,6 +1,6 @@
 # video
 
-Generated from PoYo Catalog `v1-6f54a97c3c63`. Always call describe before execution.
+Generated from PoYo Catalog `v1-423ed5f98b79`. Always call describe before execution.
 
 | Model | Type | Protocols | Description |
 |---|---|---|---|
@@ -41,6 +41,7 @@ Generated from PoYo Catalog `v1-6f54a97c3c63`. Always call describe before execu
 | `kling-o3/standard` | generate |  | Next-generation video generation with Kling O3 standard and pro |
 | `ltx-2.5-fast` | generate |  | Lightricks LTX 2.5 Fast: generate 6-20 second videos with native audio from text or a start/end frame at 720p to 4K, or drive a 1080p video from 2-20 seconds of audio. |
 | `ltx-2.5-pro` | generate |  | Lightricks LTX 2.5 Pro: generate 6-10 second videos with native audio from text or a start/end frame at 720p or 1080p, or drive a 1080p video from 2-10 seconds of audio. |
+| `magi-2` | generate |  | The MAGI-2 API generates a 4–30 second 1080p video with synchronized audio from text, first and last frames, or image, video and audio references. |
 | `omni-flash` | generate |  | Text, image, and video input generation with Omni Flash |
 | `omnihuman-2.0` | generate |  | Animate one character image with a driving audio track. |
 | `pixverse-v6-max` | generate |  | Generate a 1-15 second video from text or one image, with optional native audio. |
