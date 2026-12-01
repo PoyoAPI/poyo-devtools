@@ -1,6 +1,6 @@
 # translate
 
-Generated from PoYo Catalog `v1-423ed5f98b79`. Always call describe before execution.
+Generated from PoYo Catalog `v1-2df9d155c805`. Always call describe before execution.
 
 | Model | Type | Protocols | Description |
 |---|---|---|---|
