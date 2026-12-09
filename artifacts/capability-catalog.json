@@ -1,5 +1,5 @@
 {
-  "schema_version": "v1-2df9d155c805",
+  "schema_version": "v1-ee243c8e4f4d",
   "items": [
     {
       "model_id": "hunyuan-3d/v3.1/pro/image-to-3d",
@@ -24871,6 +24871,209 @@
       "status": "stable"
     },
     {
+      "model_id": "nano-banana-3",
+      "tool_name": "poyo_nano_banana_3",
+      "service_type": "generate",
+      "category": "image",
+      "title": "Nano Banana 3",
+      "description": "Generate images from prompts or edit up to 14 reference images with a single model ID. Supports 1K to 8K resolution, 15 aspect ratios, mask-guided regional editing, transparent PNG backgrounds, and real-time web search grounding.",
+      "tags": [
+        "image",
+        "text-to-image",
+        "image-to-image",
+        "image-editing"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "prompt"
+        ],
+        "properties": {
+          "size": {
+            "enum": [
+              "auto",
+              "1:1",
+              "2:3",
+              "3:2",
+              "3:4",
+              "4:3",
+              "4:5",
+              "5:4",
+              "9:16",
+              "16:9",
+              "21:9",
+              "4:1",
+              "1:4",
+              "8:1",
+              "1:8"
+            ],
+            "type": "string",
+            "default": "auto",
+            "description": "Output aspect ratio. Defaults to auto for both text-to-image and editing. Includes standard ratios and extreme ratios (4:1, 1:4, 8:1, 1:8)."
+          },
+          "prompt": {
+            "type": "string",
+            "maxLength": 20000,
+            "minLength": 3,
+            "description": "Text prompt describing the image to generate or the edits to apply. Must contain 3 to 20,000 characters after trimming leading and trailing whitespace."
+          },
+          "mask_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://\\S+$",
+            "description": "Optional publicly accessible HTTP or HTTPS URL of a lossless binary black-and-white PNG mask. Provide together with image_urls. The mask dimensions must match the EXIF-oriented dimensions of image_urls[0]; white areas are editable and black areas are preserved."
+          },
+          "background": {
+            "enum": [
+              "auto",
+              "transparent",
+              "opaque"
+            ],
+            "type": "string",
+            "default": "auto",
+            "description": "Output background mode: auto, transparent, or opaque. Defaults to auto. Use transparent at 1K, 2K, or 4K with output_format png to output an RGBA image with an alpha channel. For 8K resolution, use auto or opaque."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https?://\\S+$"
+            },
+            "maxItems": 14,
+            "minItems": 1,
+            "description": "Optional array of 1 to 14 publicly accessible HTTP or HTTPS image URLs for reference-image editing or multi-reference composition. Pass as an array, including for a single image. When paired with mask_url, image_urls[0] serves as the base image."
+          },
+          "resolution": {
+            "enum": [
+              "1K",
+              "2K",
+              "4K",
+              "8K"
+            ],
+            "type": "string",
+            "default": "1K",
+            "description": "Output resolution tier: 1K, 2K, 4K, or 8K. Defaults to 1K. 8K outputs JPEG format (output_format defaults to jpeg and uses jpeg)."
+          },
+          "output_format": {
+            "enum": [
+              "png",
+              "jpeg"
+            ],
+            "type": "string",
+            "default": "png",
+            "description": "Output image format: png or jpeg. Defaults to png for 1K, 2K, and 4K resolutions, and defaults to jpeg for 8K resolution. Use png when background is transparent (1K, 2K, or 4K), and use jpeg for 8K resolution."
+          },
+          "enable_web_search": {
+            "type": "boolean",
+            "default": false,
+            "description": "Enables real-time web search grounding during image generation. Defaults to false."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200
+            ],
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "task-unified-1796812200-uyujaw3d"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-09T10:30:00"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "size": "auto",
+          "prompt": "A quiet Kyoto ceramic workshop table bathed in morning sunlight, hand-thrown stoneware bowls drying on cedar planks, soft natural shadows, documentary photography",
+          "resolution": "1K",
+          "output_format": "png"
+        },
+        {
+          "size": "auto",
+          "prompt": "Keep the wooden workshop table and ceramic bowls from the reference photo, change the glaze of the largest bowl to deep cobalt blue and place a folded linen tea cloth beside it",
+          "image_urls": [
+            "https://storage.poyo.ai/models/nano-banana-3/examples/nb3-workshop-base-a0896d958437.png"
+          ],
+          "resolution": "1K",
+          "output_format": "jpeg"
+        },
+        {
+          "prompt": "Place a small glazed celadon teapot with a curved bamboo handle inside the masked white area on the wooden table while keeping all other bowls and sunlight intact",
+          "mask_url": "https://storage.poyo.ai/models/nano-banana-3/examples/nb3-workshop-mask-8c63482fc2a9.png",
+          "image_urls": [
+            "https://storage.poyo.ai/models/nano-banana-3/examples/nb3-workshop-base-a0896d958437.png"
+          ],
+          "resolution": "1K"
+        },
+        {
+          "size": "1:1",
+          "prompt": "An isolated vintage brass pocket compass with crisp engraved dial markings, clean isolated edges, soft studio lighting",
+          "background": "transparent",
+          "resolution": "1K",
+          "output_format": "png"
+        },
+        {
+          "size": "auto",
+          "prompt": "A clean editorial weather forecast infographic card showing today's current weather forecast and temperature for Paris, France with crisp legible text",
+          "resolution": "1K",
+          "output_format": "png",
+          "enable_web_search": true
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "tiered",
+        "unit": "image",
+        "credits": null,
+        "formula": "resolution_credits[resolution]; defaults to 1K (4 credits); generation and editing share the same price",
+        "input_credits": null,
+        "output_credits": null,
+        "resolution_credits": {
+          "1K": 4,
+          "2K": 6,
+          "4K": 10,
+          "8K": 30
+        }
+      },
+      "status": "stable"
+    },
+    {
       "model_id": "nano-banana-pro",
       "tool_name": "poyo_nano_banana_pro",
       "service_type": "generate",
@@ -32170,204 +32373,6 @@
           "1080p": {
             "5": 43,
             "10": 86
-          }
-        },
-        "input_credits": null,
-        "output_credits": null
-      },
-      "status": "stable"
-    },
-    {
-      "model_id": "seedance-1.5-pro",
-      "tool_name": "poyo_seedance_1_5_pro",
-      "service_type": "generate",
-      "category": "img2vid",
-      "title": "seedance-1.5-pro",
-      "description": "High-quality Video Generation with Seedance 1.5 Pro",
-      "tags": [
-        "img2vid"
-      ],
-      "input_schema": {
-        "type": "object",
-        "required": [
-          "prompt",
-          "aspect_ratio",
-          "duration"
-        ],
-        "properties": {
-          "prompt": {
-            "type": "string",
-            "example": "slow zoom, sunset glow",
-            "maxLength": 2500,
-            "minLength": 3,
-            "description": "Enter video description. Must be between 3 and 2,500 characters."
-          },
-          "duration": {
-            "enum": [
-              4,
-              8,
-              12
-            ],
-            "type": "integer",
-            "example": 4,
-            "description": "Video duration in seconds"
-          },
-          "fixed_lens": {
-            "type": "boolean",
-            "example": false,
-            "description": "Whether to keep the camera lens fixed"
-          },
-          "image_urls": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uri"
-            },
-            "example": [
-              "https://example.com/first-frame.jpg",
-              "https://example.com/last-frame.jpg"
-            ],
-            "maxItems": 2,
-            "description": "Reference image URLs for image-to-video generation (1st image as the first frame, 2nd image as the last frame). File URL after upload, not file content; Accepted types: image/jpeg, image/png, image/webp; Max size: 10.0MB"
-          },
-          "resolution": {
-            "enum": [
-              "480p",
-              "720p",
-              "1080p"
-            ],
-            "type": "string",
-            "example": "720p",
-            "description": "Standard (480p) / High (720p) / Ultra (1080p)"
-          },
-          "aspect_ratio": {
-            "enum": [
-              "1:1",
-              "21:9",
-              "4:3",
-              "3:4",
-              "16:9",
-              "9:16"
-            ],
-            "type": "string",
-            "example": "1:1",
-            "description": "Select the frame dimensions."
-          },
-          "generate_audio": {
-            "type": "boolean",
-            "example": true,
-            "description": "Whether to generate an audio track"
-          }
-        },
-        "description": "Input parameters for generation"
-      },
-      "output_schema": {
-        "type": "object",
-        "required": [
-          "code",
-          "data"
-        ],
-        "properties": {
-          "code": {
-            "type": "integer",
-            "example": 200,
-            "description": "HTTP status code"
-          },
-          "data": {
-            "type": "object",
-            "required": [
-              "task_id",
-              "status",
-              "created_time"
-            ],
-            "properties": {
-              "status": {
-                "enum": [
-                  "not_started"
-                ],
-                "type": "string",
-                "example": "not_started",
-                "description": "Initial task status"
-              },
-              "task_id": {
-                "type": "string",
-                "example": "task-unified-1757165031-uyujaw3d",
-                "description": "Unique task identifier for status tracking"
-              },
-              "created_time": {
-                "type": "string",
-                "format": "date-time",
-                "example": "2025-11-12T10:30:00",
-                "description": "ISO 8601 timestamp when the task was created"
-              }
-            }
-          }
-        }
-      },
-      "examples": [
-        {
-          "prompt": "slow zoom over a futuristic city at sunset, cinematic lighting",
-          "duration": 4,
-          "fixed_lens": false,
-          "resolution": "720p",
-          "aspect_ratio": "16:9",
-          "generate_audio": true
-        },
-        {
-          "prompt": "slow zoom, sunset glow",
-          "duration": 4,
-          "fixed_lens": false,
-          "image_urls": [
-            "https://example.com/image.jpg"
-          ],
-          "resolution": "720p",
-          "aspect_ratio": "16:9",
-          "generate_audio": true
-        }
-      ],
-      "supported_protocols": [],
-      "execution_mode": "async",
-      "supports_streaming": false,
-      "supports_callback": true,
-      "billing": {
-        "type": "parameterized",
-        "unit": "video",
-        "credits": null,
-        "formula": "price_table[generate_audio][resolution][duration]",
-        "price_table": {
-          "true": {
-            "480p": {
-              "4": 18,
-              "8": 36,
-              "12": 42
-            },
-            "720p": {
-              "4": 32,
-              "8": 64,
-              "12": 84
-            },
-            "1080p": {
-              "4": 40,
-              "8": 70,
-              "12": 100
-            }
-          },
-          "false": {
-            "480p": {
-              "4": 9,
-              "8": 18,
-              "12": 21
-            },
-            "720p": {
-              "4": 16,
-              "8": 32,
-              "12": 42
-            },
-            "1080p": {
-              "4": 40,
-              "8": 70,
-              "12": 100
-            }
           }
         },
         "input_credits": null,
@@ -40691,6 +40696,539 @@
       "status": "stable"
     },
     {
+      "model_id": "happywan",
+      "tool_name": "poyo_happywan",
+      "service_type": "generate",
+      "category": "video",
+      "title": "HappyWan",
+      "description": "The HappyWan API generates 2–45 second videos at 480p, 720p, or 1080p from text, start and end frames, or multimodal image, video, and audio references, and edits or extends source videos with synchronized audio.",
+      "tags": [
+        "video",
+        "text-to-video",
+        "image-to-video",
+        "reference-to-video",
+        "video-editing",
+        "video-extension",
+        "audio"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "maxLength": 25000,
+            "minLength": 1,
+            "description": "Scene, subject, motion, camera, dialogue, or edit instruction. Up to 25,000 characters. Required for text-to-video, video editing, and video extension. In reference workflows, refer to assets by type order such as `Image1`, `Video1`, and `Audio1`."
+          },
+          "duration": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 45,
+                "minimum": 2
+              },
+              {
+                "enum": [
+                  -1
+                ],
+                "type": "integer"
+              }
+            ],
+            "default": 5,
+            "description": "Output length in whole seconds from 2 to 45 (default `5`) for text-to-video, image-to-video, reference-to-video, and video extension. Video editing (`reference_task_type: edit`) uses `-1` so output duration follows the source video."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 2,
+            "minItems": 1,
+            "description": "Frame-guided mode. One image sets the opening frame; two images set the opening and closing frames. JPEG, JPG, PNG, BMP, WEBP, HEIC, HEIF, TIFF, or GIF, 240–8000 px per side, aspect ratio up to 8:1, up to 30 MB each. Each URL must be a publicly accessible HTTP or HTTPS link."
+          },
+          "resolution": {
+            "enum": [
+              "480p",
+              "720p",
+              "1080p"
+            ],
+            "type": "string",
+            "default": "1080p",
+            "description": "Output resolution tier: `480p`, `720p`, or `1080p` (default)."
+          },
+          "aspect_ratio": {
+            "enum": [
+              "adaptive",
+              "21:9",
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16"
+            ],
+            "type": "string",
+            "default": "adaptive",
+            "description": "Output aspect ratio. `adaptive` (default) follows input media proportions and prompt intent; explicit ratios are `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, and `9:16`. Video editing and extension tasks use `adaptive`."
+          },
+          "output_format": {
+            "enum": [
+              "mp4",
+              "mov"
+            ],
+            "type": "string",
+            "default": "mp4",
+            "description": "Output video container format: `mp4` (default) or `mov`."
+          },
+          "generate_audio": {
+            "type": "boolean",
+            "default": true,
+            "description": "`true` (default) generates synchronized dialogue, sound effects, and ambience; `false` outputs a video-only file at the same per-second rate."
+          },
+          "last_frame_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Frame-guided mode. Sets the closing frame alone for last-frame-to-video generation, or pairs with a single opening frame in `image_urls`. JPEG, JPG, PNG, BMP, WEBP, HEIC, HEIF, TIFF, or GIF, 240–8000 px per side, aspect ratio up to 8:1, up to 30 MB. Must be a publicly accessible HTTP or HTTPS link."
+          },
+          "return_last_frame": {
+            "type": "boolean",
+            "default": false,
+            "description": "`true` returns the final video frame as a JPEG image alongside the generated video; `false` (default) returns the video file."
+          },
+          "reference_task_type": {
+            "enum": [
+              "auto",
+              "reference",
+              "edit",
+              "extend"
+            ],
+            "type": "string",
+            "default": "auto",
+            "description": "Workflow selector. Text-to-video and frame-guided tasks use `auto`. Reference tasks default to `reference`, and accept `edit` (video editing with `aspect_ratio: adaptive` and `duration: -1`), `extend` (video extension with `aspect_ratio: adaptive` and source clips in `reference_video_urls` only), or `auto`."
+          },
+          "reference_audio_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "description": "Reference and editing mode. Up to 10 MP3 or WAV audio clips (up to 15 MB each), each 2–45 seconds and up to 45 seconds in total. Each URL must be a publicly accessible HTTP or HTTPS link."
+          },
+          "reference_image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "description": "Reference and editing mode. Up to 50 reference images. JPEG, JPG, PNG, BMP, WEBP, HEIC, HEIF, TIFF, or GIF, 240–8000 px per side, aspect ratio up to 8:1, up to 30 MB each. Each URL must be a publicly accessible HTTP or HTTPS link."
+          },
+          "reference_video_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "description": "Reference, editing, and extension mode. Up to 10 MP4 or MOV videos (H.264/H.265, 24–60 fps, 240–4096 px per side, aspect ratio up to 8:1, up to 200 MB each), each 2–45 seconds and up to 45 seconds in total. Required when `reference_task_type` is `edit` or `extend`. Each URL must be a publicly accessible HTTP or HTTPS link."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200,
+              400,
+              401,
+              402,
+              403,
+              404,
+              408,
+              429,
+              500,
+              502,
+              503
+            ],
+            "type": "integer",
+            "example": 200,
+            "description": "Business status code. `200` means success; any other value means the request failed. Always check this field: some validation errors return HTTP 200 with `code: 400` in the body.\n\n- `200`: Success\n- `400`: Invalid request parameters\n- `401`: Missing or invalid API key\n- `402`: Insufficient credits\n- `403`: Permission denied\n- `404`: Resource not found\n- `408`: Request timeout\n- `429`: Rate limit exceeded\n- `500`: Internal server error\n- `502`: Upstream service error\n- `503`: Service unavailable\n\nSee [Error Codes](/api-manual/error-codes) for details."
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started",
+                  "running",
+                  "finished",
+                  "failed"
+                ],
+                "type": "string",
+                "example": "not_started",
+                "description": "Task status. Always `not_started` right after submission. Use [Query Task Status](/api-manual/task-management/status) or `callback_url` to get later states."
+              },
+              "task_id": {
+                "type": "string"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "prompt": "A red fox carrying a golden ginkgo leaf trots across a rain-wet stone footbridge at dawn while mist drifts over the stream. Smooth side-tracking shot with natural rain ambience.",
+          "duration": 5,
+          "resolution": "1080p",
+          "aspect_ratio": "16:9",
+          "generate_audio": true
+        },
+        {
+          "prompt": "Smooth low water-level camera move from the opening frame to the closing frame as the cobalt-blue wooden toy sailboat drifts under the stone arch.",
+          "duration": 5,
+          "image_urls": [
+            "https://storage.poyo.ai/models/wan-3-0/examples/inputs/default-image-first-frame-v1.webp",
+            "https://storage.poyo.ai/models/wan-3-0/examples/inputs/default-image-last-frame-v1.webp"
+          ],
+          "resolution": "1080p",
+          "aspect_ratio": "adaptive",
+          "generate_audio": true
+        },
+        {
+          "prompt": "The copper mechanical bird from Image1 walks two steps across a sunlit watchmaker bench, tilts its head toward the window, and settles while the soft acoustic rhythm from Audio1 plays.",
+          "duration": 8,
+          "resolution": "1080p",
+          "aspect_ratio": "16:9",
+          "generate_audio": true,
+          "reference_task_type": "reference",
+          "reference_audio_urls": [
+            "https://storage.poyo.ai/models/magi-2/examples/reference-audio-5bf2add370f4.mp3"
+          ],
+          "reference_image_urls": [
+            "https://storage.poyo.ai/models/wan-3-0/examples/inputs/reference-copper-bird-v1.webp"
+          ]
+        },
+        {
+          "prompt": "Edit Video1 into handmade stop-motion clay animation with sculpted matte textures and warm studio lighting while preserving the red paper boat motion, camera angle, and stream flow.",
+          "duration": -1,
+          "resolution": "720p",
+          "aspect_ratio": "adaptive",
+          "generate_audio": true,
+          "reference_task_type": "edit",
+          "reference_video_urls": [
+            "https://storage.poyo.ai/models/wan-3-0/examples/edit-source-paper-boat-v1-48948bb58659.mp4"
+          ]
+        },
+        {
+          "prompt": "Extend Video1 after its last frame so the red paper boat glides past mossy stones into a sunlit clearing beneath overhanging willow branches.",
+          "duration": 5,
+          "resolution": "720p",
+          "aspect_ratio": "adaptive",
+          "generate_audio": true,
+          "reference_task_type": "extend",
+          "reference_video_urls": [
+            "https://storage.poyo.ai/models/wan-3-0/examples/edit-source-paper-boat-v1-48948bb58659.mp4"
+          ]
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "parameterized",
+        "unit": "second",
+        "credits": null,
+        "formula": "input_video_seconds * input_credits_per_second[resolution] + output_seconds * output_credits_per_second[resolution]",
+        "parameters": {
+          "duration": "2–45 seconds (default 5) for generation and extension; -1 for video editing (output length follows the source video).",
+          "resolution": "480p (8 credits/s), 720p (16 credits/s), or 1080p (32 credits/s) for both input video seconds and generated output seconds.",
+          "other_options": "Text prompts, still images, audio references, aspect_ratio, generate_audio, return_last_frame, and output_format keep the same per-second rate."
+        },
+        "input_credits": null,
+        "output_credits": null,
+        "input_resolution_credits_per_second": {
+          "480p": 8,
+          "720p": 16,
+          "1080p": 32
+        },
+        "output_resolution_credits_per_second": {
+          "480p": 8,
+          "720p": 16,
+          "1080p": 32
+        }
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "happywan-prime",
+      "tool_name": "poyo_happywan_prime",
+      "service_type": "generate",
+      "category": "video",
+      "title": "HappyWan Prime",
+      "description": "The HappyWan Prime API delivers faster turnaround for 2–45 second videos at 480p, 720p, or 1080p across text, start and end frames, multimodal references, video editing, and video extension with a 40% lower input-video rate.",
+      "tags": [
+        "video",
+        "text-to-video",
+        "image-to-video",
+        "reference-to-video",
+        "video-editing",
+        "video-extension",
+        "audio",
+        "prime"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "maxLength": 25000,
+            "minLength": 1,
+            "description": "Scene, subject, motion, camera, dialogue, or edit instruction. Up to 25,000 characters. Required for text-to-video, video editing, and video extension. In reference workflows, refer to assets by type order such as `Image1`, `Video1`, and `Audio1`."
+          },
+          "duration": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 45,
+                "minimum": 2
+              },
+              {
+                "enum": [
+                  -1
+                ],
+                "type": "integer"
+              }
+            ],
+            "default": 5,
+            "description": "Output length in whole seconds from 2 to 45 (default `5`) for text-to-video, image-to-video, reference-to-video, and video extension. Video editing (`reference_task_type: edit`) uses `-1` so output duration follows the source video."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 2,
+            "minItems": 1,
+            "description": "Frame-guided mode. One image sets the opening frame; two images set the opening and closing frames. JPEG, JPG, PNG, BMP, WEBP, HEIC, HEIF, TIFF, or GIF, 240–8000 px per side, aspect ratio up to 8:1, up to 30 MB each. Each URL must be a publicly accessible HTTP or HTTPS link."
+          },
+          "resolution": {
+            "enum": [
+              "480p",
+              "720p",
+              "1080p"
+            ],
+            "type": "string",
+            "default": "1080p",
+            "description": "Output resolution tier: `480p`, `720p`, or `1080p` (default)."
+          },
+          "aspect_ratio": {
+            "enum": [
+              "adaptive",
+              "21:9",
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16"
+            ],
+            "type": "string",
+            "default": "adaptive",
+            "description": "Output aspect ratio. `adaptive` (default) follows input media proportions and prompt intent; explicit ratios are `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, and `9:16`. Video editing and extension tasks use `adaptive`."
+          },
+          "output_format": {
+            "enum": [
+              "mp4",
+              "mov"
+            ],
+            "type": "string",
+            "default": "mp4",
+            "description": "Output video container format: `mp4` (default) or `mov`."
+          },
+          "generate_audio": {
+            "type": "boolean",
+            "default": true,
+            "description": "`true` (default) generates synchronized dialogue, sound effects, and ambience; `false` outputs a video-only file at the same per-second rate."
+          },
+          "last_frame_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Frame-guided mode. Sets the closing frame alone for last-frame-to-video generation, or pairs with a single opening frame in `image_urls`. JPEG, JPG, PNG, BMP, WEBP, HEIC, HEIF, TIFF, or GIF, 240–8000 px per side, aspect ratio up to 8:1, up to 30 MB. Must be a publicly accessible HTTP or HTTPS link."
+          },
+          "return_last_frame": {
+            "type": "boolean",
+            "default": false,
+            "description": "`true` returns the final video frame as a JPEG image alongside the generated video; `false` (default) returns the video file."
+          },
+          "reference_task_type": {
+            "enum": [
+              "auto",
+              "reference",
+              "edit",
+              "extend"
+            ],
+            "type": "string",
+            "default": "auto",
+            "description": "Workflow selector. Text-to-video and frame-guided tasks use `auto`. Reference tasks default to `reference`, and accept `edit` (video editing with `aspect_ratio: adaptive` and `duration: -1`), `extend` (video extension with `aspect_ratio: adaptive` and source clips in `reference_video_urls` only), or `auto`."
+          },
+          "reference_audio_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "description": "Reference and editing mode. Up to 10 MP3 or WAV audio clips (up to 15 MB each), each 2–45 seconds and up to 45 seconds in total. Each URL must be a publicly accessible HTTP or HTTPS link."
+          },
+          "reference_image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "description": "Reference and editing mode. Up to 50 reference images. JPEG, JPG, PNG, BMP, WEBP, HEIC, HEIF, TIFF, or GIF, 240–8000 px per side, aspect ratio up to 8:1, up to 30 MB each. Each URL must be a publicly accessible HTTP or HTTPS link."
+          },
+          "reference_video_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "description": "Reference, editing, and extension mode. Up to 10 MP4 or MOV videos (H.264/H.265, 24–60 fps, 240–4096 px per side, aspect ratio up to 8:1, up to 200 MB each), each 2–45 seconds and up to 45 seconds in total. Required when `reference_task_type` is `edit` or `extend`. Each URL must be a publicly accessible HTTP or HTTPS link."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200,
+              400,
+              401,
+              402,
+              403,
+              404,
+              408,
+              429,
+              500,
+              502,
+              503
+            ],
+            "type": "integer",
+            "example": 200,
+            "description": "Business status code. `200` means success; any other value means the request failed. Always check this field: some validation errors return HTTP 200 with `code: 400` in the body.\n\n- `200`: Success\n- `400`: Invalid request parameters\n- `401`: Missing or invalid API key\n- `402`: Insufficient credits\n- `403`: Permission denied\n- `404`: Resource not found\n- `408`: Request timeout\n- `429`: Rate limit exceeded\n- `500`: Internal server error\n- `502`: Upstream service error\n- `503`: Service unavailable\n\nSee [Error Codes](/api-manual/error-codes) for details."
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started",
+                  "running",
+                  "finished",
+                  "failed"
+                ],
+                "type": "string",
+                "example": "not_started",
+                "description": "Task status. Always `not_started` right after submission. Use [Query Task Status](/api-manual/task-management/status) or `callback_url` to get later states."
+              },
+              "task_id": {
+                "type": "string"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "prompt": "A red fox carrying a golden ginkgo leaf trots across a rain-wet stone footbridge at dawn while mist drifts over the stream. Smooth side-tracking shot with natural rain ambience.",
+          "duration": 5,
+          "resolution": "1080p",
+          "aspect_ratio": "16:9",
+          "generate_audio": true
+        },
+        {
+          "prompt": "Edit Video1 into handmade stop-motion clay animation with sculpted matte textures and warm studio lighting while preserving the red paper boat motion, camera angle, and stream flow.",
+          "duration": -1,
+          "resolution": "720p",
+          "aspect_ratio": "adaptive",
+          "generate_audio": true,
+          "reference_task_type": "edit",
+          "reference_video_urls": [
+            "https://storage.poyo.ai/models/wan-3-0/examples/edit-source-paper-boat-v1-48948bb58659.mp4"
+          ]
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "parameterized",
+        "unit": "second",
+        "credits": null,
+        "formula": "input_video_seconds * input_credits_per_second[resolution] + output_seconds * output_credits_per_second[resolution]",
+        "parameters": {
+          "duration": "2–45 seconds (default 5) for generation and extension; -1 for video editing (output length follows the source video).",
+          "resolution": "Output seconds: 480p (12.24 credits/s), 720p (25.2 credits/s), 1080p (50.4 credits/s). Input video seconds: 480p (7.344 credits/s), 720p (15.12 credits/s), 1080p (30.24 credits/s).",
+          "other_options": "Text prompts, still images, audio references, aspect_ratio, generate_audio, return_last_frame, and output_format keep the same per-second rate."
+        },
+        "input_credits": null,
+        "output_credits": null,
+        "input_resolution_credits_per_second": {
+          "480p": 7.344,
+          "720p": 15.12,
+          "1080p": 30.24
+        },
+        "output_resolution_credits_per_second": {
+          "480p": 12.24,
+          "720p": 25.2,
+          "1080p": 50.4
+        }
+      },
+      "status": "stable"
+    },
+    {
       "model_id": "heygen-avatar-6",
       "tool_name": "poyo_heygen_avatar_6",
       "service_type": "generate",
@@ -45516,7 +46054,7 @@
         },
         "input_credits": null,
         "output_credits": null,
-        "credits_per_second": 16
+        "credits_per_second": 14
       },
       "status": "stable"
     },

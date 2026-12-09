@@ -1,6 +1,6 @@
 # image_tools
 
-Generated from PoYo Catalog `v1-2df9d155c805`. Always call describe before execution.
+Generated from PoYo Catalog `v1-ee243c8e4f4d`. Always call describe before execution.
 
 | Model | Type | Protocols | Description |
 |---|---|---|---|

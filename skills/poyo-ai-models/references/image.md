@@ -1,6 +1,6 @@
 # image
 
-Generated from PoYo Catalog `v1-2df9d155c805`. Always call describe before execution.
+Generated from PoYo Catalog `v1-ee243c8e4f4d`. Always call describe before execution.
 
 | Model | Type | Protocols | Description |
 |---|---|---|---|
@@ -41,6 +41,7 @@ Generated from PoYo Catalog `v1-2df9d155c805`. Always call describe before execu
 | `nano-banana-2-lite-edit` | generate |  | Nano Banana 2 Lite image generation and image editing API |
 | `nano-banana-2-official` | generate |  | Next-generation AI image generation powered by Gemini 3.1 Flash Image Preview |
 | `nano-banana-2-official-edit` | generate |  | Next-generation AI image generation powered by Gemini 3.1 Flash Image Preview |
+| `nano-banana-3` | generate |  | Generate images from prompts or edit up to 14 reference images with a single model ID. Supports 1K to 8K resolution, 15 aspect ratios, mask-guided regional editing, transparent PNG backgrounds, and real-time web search grounding. |
 | `nano-banana-pro` | generate |  | Classic Nano Banana 2 and Nano Banana Pro image generation and editing |
 | `nano-banana-pro-edit` | generate |  | Classic Nano Banana 2 and Nano Banana Pro image generation and editing |
 | `qwen-image-2.1` | generate |  | Text-to-image, multi-reference generation, transparent backgrounds, and mask editing with Qwen Image 2.1 |

@@ -1,6 +1,6 @@
 # video
 
-Generated from PoYo Catalog `v1-2df9d155c805`. Always call describe before execution.
+Generated from PoYo Catalog `v1-ee243c8e4f4d`. Always call describe before execution.
 
 | Model | Type | Protocols | Description |
 |---|---|---|---|
@@ -21,6 +21,8 @@ Generated from PoYo Catalog `v1-2df9d155c805`. Always call describe before execu
 | `hailuo-2.3` | generate |  | Text-to-video and optional first-frame guided generation |
 | `happy-horse` | generate |  | Alibaba Happy Horse text-to-video, image-to-video, reference-to-video, and video-edit workflows |
 | `happy-horse-1.1` | generate |  | Happy Horse 1.1 text-to-video, image-to-video, and reference-to-video modes |
+| `happywan` | generate |  | The HappyWan API generates 2–45 second videos at 480p, 720p, or 1080p from text, start and end frames, or multimodal image, video, and audio references, and edits or extends source videos with synchronized audio. |
+| `happywan-prime` | generate |  | The HappyWan Prime API delivers faster turnaround for 2–45 second videos at 480p, 720p, or 1080p across text, start and end frames, multimodal references, video editing, and video extension with a 40% lower input-video rate. |
 | `heygen-avatar-6` | generate |  | The HeyGen Avatar 6 API creates a lip-synced talking video at 1080p or 2K from a photo, a reference video of an animated character, or a HeyGen public avatar, driven by 2–60 seconds of audio or, for public avatars, by text. |
 | `heygen-avatar-6-turbo` | generate |  | The HeyGen Avatar 6 API creates a lip-synced talking video at 1080p or 2K from a photo, a reference video of an animated character, or a HeyGen public avatar, driven by 2–60 seconds of audio or, for public avatars, by text. |
 | `kling-1.6/pro` | generate |  | Kling 1.6 Standard and Pro video generation through the PoYo API |
