@@ -1,12 +1,16 @@
 # video
 
-Generated from PoYo Catalog `v1-ee243c8e4f4d`. Always call describe before execution.
+Generated from PoYo Catalog `v1-7c7c94497e7e`. Always call describe before execution.
 
 | Model | Type | Protocols | Description |
 |---|---|---|---|
 | `flux-3-max/image-to-video` | generate |  | Generate a 5-20 second video from one starting image and an optional ending image, with optional audio. |
 | `flux-3-max/keyframes-to-video` | generate |  | Generate a 5-20 second video using 1-10 keyframe images at unique positions on a 24 fps timeline, with optional audio. |
 | `flux-3-max/text-to-video` | generate |  | Generate a 5-20 second video from text with optional audio. Does not accept media input. |
+| `flux-3.1-fast/text-to-video` | generate |  | Generate a 5-20 second video with synchronized audio from a text prompt in Fast mode, suited to high-volume iteration. |
+| `flux-3.1/image-to-video` | generate |  | Generate a 5-20 second video with synchronized audio from one starting frame image and a text prompt. |
+| `flux-3.1/reference-to-video` | generate |  | Generate a 5-20 second video with synchronized audio from 1-8 combined image, video, and audio references and a text prompt. |
+| `flux-3.1/text-to-video` | generate |  | Generate a 5-20 second video with synchronized audio from a text prompt. |
 | `flux-3/extend-video` | generate |  | Create videos from text, images, first and last frames, source video, or positioned keyframes. |
 | `flux-3/first-last-frame-to-video` | generate |  | Create videos from text, images, first and last frames, source video, or positioned keyframes. |
 | `flux-3/image-to-video` | generate |  | Create videos from text, images, first and last frames, source video, or positioned keyframes. |

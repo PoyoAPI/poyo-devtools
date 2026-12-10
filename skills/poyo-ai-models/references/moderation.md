@@ -1,6 +1,6 @@
 # moderation
 
-Generated from PoYo Catalog `v1-ee243c8e4f4d`. Always call describe before execution.
+Generated from PoYo Catalog `v1-7c7c94497e7e`. Always call describe before execution.
 
 | Model | Type | Protocols | Description |
 |---|---|---|---|

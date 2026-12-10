@@ -1,5 +1,5 @@
 {
-  "schema_version": "v1-ee243c8e4f4d",
+  "schema_version": "v1-7c7c94497e7e",
   "items": [
     {
       "model_id": "hunyuan-3d/v3.1/pro/image-to-3d",
@@ -32381,160 +32381,6 @@
       "status": "stable"
     },
     {
-      "model_id": "veo3.1-fast",
-      "tool_name": "poyo_veo3_1_fast",
-      "service_type": "generate",
-      "category": "img2vid",
-      "title": "veo3.1-fast",
-      "description": "Lite, fast, and high-quality video generation with Google's VEO 3.1. All models support text-to-video; fast and quality support image-to-video.",
-      "tags": [
-        "img2vid"
-      ],
-      "input_schema": {
-        "type": "object",
-        "required": [
-          "prompt"
-        ],
-        "properties": {
-          "prompt": {
-            "type": "string",
-            "example": "A cinematic video scene",
-            "description": "Generation prompt describing the desired output"
-          },
-          "duration": {
-            "enum": [
-              4,
-              6,
-              8
-            ],
-            "type": "integer",
-            "example": 8,
-            "description": "Video duration in seconds. VEO 3.1 models on this page use 8 seconds."
-          },
-          "image_urls": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uri"
-            },
-            "example": [],
-            "maxItems": 3,
-            "description": "Reference image URLs for image-to-video on supported models.\n\n- Supports public http/https URLs.\n\n- Maximum 3 images.\n\n- Frame mode: first image is the start frame, second image is the end frame.\n\n- Maximum file size: 10MB.\n\n- Supported formats: .jpeg, .jpg, .png, .webp.\n\n- `veo3.1-lite` does not support this parameter; do not pass `image_urls`."
-          },
-          "resolution": {
-            "enum": [
-              "720p",
-              "1080p",
-              "4k"
-            ],
-            "type": "string",
-            "default": "720p",
-            "example": "1080p",
-            "description": "Output resolution.\n\n- `720p`: Default.\n\n- `1080p`: Full HD.\n\n- `4k`: Ultra HD."
-          },
-          "aspect_ratio": {
-            "enum": [
-              "16:9",
-              "9:16"
-            ],
-            "type": "string",
-            "example": "16:9",
-            "description": "Video aspect ratio"
-          },
-          "generation_type": {
-            "enum": [
-              "frame",
-              "reference"
-            ],
-            "type": "string",
-            "example": "frame",
-            "description": "Video generation type.\n\n- `frame`: Frame-to-video (two images).\n\n- `reference`: Reference image-to-video (three images).\n\n- If omitted, inferred by `image_urls` count: 2 for `frame`, 3 for `reference`.\n\n- `veo3.1-quality` does not support `reference` mode.\n\n- `veo3.1-lite` does not support this parameter; do not pass `generation_type`."
-          }
-        },
-        "description": "Input parameters for generation"
-      },
-      "output_schema": {
-        "type": "object",
-        "required": [
-          "code",
-          "data"
-        ],
-        "properties": {
-          "code": {
-            "type": "integer",
-            "example": 200,
-            "description": "HTTP status code"
-          },
-          "data": {
-            "type": "object",
-            "required": [
-              "task_id",
-              "status",
-              "created_time"
-            ],
-            "properties": {
-              "status": {
-                "enum": [
-                  "not_started"
-                ],
-                "type": "string",
-                "example": "not_started",
-                "description": "Initial task status"
-              },
-              "task_id": {
-                "type": "string",
-                "example": "task-unified-1757165031-uyujaw3d",
-                "description": "Unique task identifier for status tracking"
-              },
-              "created_time": {
-                "type": "string",
-                "format": "date-time",
-                "example": "2025-11-12T10:30:00",
-                "description": "ISO 8601 timestamp when the task was created"
-              }
-            }
-          }
-        }
-      },
-      "examples": [
-        {
-          "prompt": "Dolphins jumping in a bright blue ocean",
-          "duration": 8,
-          "aspect_ratio": "16:9"
-        },
-        {
-          "prompt": "A cinematic miniature city waking up at sunrise, realistic lighting, smooth camera motion",
-          "duration": 8,
-          "resolution": "720p",
-          "aspect_ratio": "16:9"
-        },
-        {
-          "prompt": "A high-detail aerial view of a coastal city at dusk",
-          "duration": 8,
-          "resolution": "4k",
-          "aspect_ratio": "16:9"
-        }
-      ],
-      "supported_protocols": [],
-      "execution_mode": "async",
-      "supports_streaming": false,
-      "supports_callback": true,
-      "billing": {
-        "type": "tiered",
-        "unit": "video",
-        "credits": null,
-        "formula": "resolution_credits[resolution]",
-        "input_credits": null,
-        "output_credits": null,
-        "resolution_credits": {
-          "4k": 60,
-          "720p": 36,
-          "1080p": 36
-        }
-      },
-      "status": "stable"
-    },
-    {
       "model_id": "veo3.1-lite",
       "tool_name": "poyo_veo3_1_lite",
       "service_type": "generate",
@@ -32684,160 +32530,6 @@
           "4k": 30,
           "720p": 20,
           "1080p": 20
-        }
-      },
-      "status": "stable"
-    },
-    {
-      "model_id": "veo3.1-quality",
-      "tool_name": "poyo_veo3_1_quality",
-      "service_type": "generate",
-      "category": "img2vid",
-      "title": "veo3.1-quality",
-      "description": "Lite, fast, and high-quality video generation with Google's VEO 3.1. All models support text-to-video; fast and quality support image-to-video.",
-      "tags": [
-        "img2vid"
-      ],
-      "input_schema": {
-        "type": "object",
-        "required": [
-          "prompt"
-        ],
-        "properties": {
-          "prompt": {
-            "type": "string",
-            "example": "A cinematic video scene",
-            "description": "Generation prompt describing the desired output"
-          },
-          "duration": {
-            "enum": [
-              4,
-              6,
-              8
-            ],
-            "type": "integer",
-            "example": 8,
-            "description": "Video duration in seconds. VEO 3.1 models on this page use 8 seconds."
-          },
-          "image_urls": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uri"
-            },
-            "example": [],
-            "maxItems": 3,
-            "description": "Reference image URLs for image-to-video on supported models.\n\n- Supports public http/https URLs.\n\n- Maximum 3 images.\n\n- Frame mode: first image is the start frame, second image is the end frame.\n\n- Maximum file size: 10MB.\n\n- Supported formats: .jpeg, .jpg, .png, .webp.\n\n- `veo3.1-lite` does not support this parameter; do not pass `image_urls`."
-          },
-          "resolution": {
-            "enum": [
-              "720p",
-              "1080p",
-              "4k"
-            ],
-            "type": "string",
-            "default": "720p",
-            "example": "1080p",
-            "description": "Output resolution.\n\n- `720p`: Default.\n\n- `1080p`: Full HD.\n\n- `4k`: Ultra HD."
-          },
-          "aspect_ratio": {
-            "enum": [
-              "16:9",
-              "9:16"
-            ],
-            "type": "string",
-            "example": "16:9",
-            "description": "Video aspect ratio"
-          },
-          "generation_type": {
-            "enum": [
-              "frame",
-              "reference"
-            ],
-            "type": "string",
-            "example": "frame",
-            "description": "Video generation type.\n\n- `frame`: Frame-to-video (two images).\n\n- `reference`: Reference image-to-video (three images).\n\n- If omitted, inferred by `image_urls` count: 2 for `frame`, 3 for `reference`.\n\n- `veo3.1-quality` does not support `reference` mode.\n\n- `veo3.1-lite` does not support this parameter; do not pass `generation_type`."
-          }
-        },
-        "description": "Input parameters for generation"
-      },
-      "output_schema": {
-        "type": "object",
-        "required": [
-          "code",
-          "data"
-        ],
-        "properties": {
-          "code": {
-            "type": "integer",
-            "example": 200,
-            "description": "HTTP status code"
-          },
-          "data": {
-            "type": "object",
-            "required": [
-              "task_id",
-              "status",
-              "created_time"
-            ],
-            "properties": {
-              "status": {
-                "enum": [
-                  "not_started"
-                ],
-                "type": "string",
-                "example": "not_started",
-                "description": "Initial task status"
-              },
-              "task_id": {
-                "type": "string",
-                "example": "task-unified-1757165031-uyujaw3d",
-                "description": "Unique task identifier for status tracking"
-              },
-              "created_time": {
-                "type": "string",
-                "format": "date-time",
-                "example": "2025-11-12T10:30:00",
-                "description": "ISO 8601 timestamp when the task was created"
-              }
-            }
-          }
-        }
-      },
-      "examples": [
-        {
-          "prompt": "Dolphins jumping in a bright blue ocean",
-          "duration": 8,
-          "aspect_ratio": "16:9"
-        },
-        {
-          "prompt": "A cinematic miniature city waking up at sunrise, realistic lighting, smooth camera motion",
-          "duration": 8,
-          "resolution": "720p",
-          "aspect_ratio": "16:9"
-        },
-        {
-          "prompt": "A high-detail aerial view of a coastal city at dusk",
-          "duration": 8,
-          "resolution": "4k",
-          "aspect_ratio": "16:9"
-        }
-      ],
-      "supported_protocols": [],
-      "execution_mode": "async",
-      "supports_streaming": false,
-      "supports_callback": true,
-      "billing": {
-        "type": "tiered",
-        "unit": "video",
-        "credits": null,
-        "formula": "resolution_credits[resolution]",
-        "input_credits": null,
-        "output_credits": null,
-        "resolution_credits": {
-          "4k": 400,
-          "720p": 200,
-          "1080p": 200
         }
       },
       "status": "stable"
@@ -37994,6 +37686,628 @@
         "resolution_credits_per_second": {
           "720p": 34,
           "1080p": 58
+        }
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "flux-3.1-fast/text-to-video",
+      "tool_name": "poyo_flux_3_1_fast_text_to_video",
+      "service_type": "generate",
+      "category": "video",
+      "title": "Flux 3.1 Fast Text to Video",
+      "description": "Generate a 5-20 second video with synchronized audio from a text prompt in Fast mode, suited to high-volume iteration.",
+      "tags": [
+        "video"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "prompt"
+        ],
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Describe the scene, motion, camera behavior, dialogue, and ambient audio. Must contain non-whitespace text. Every generated video includes a synchronized audio track."
+          },
+          "duration": {
+            "type": "integer",
+            "default": 5,
+            "maximum": 20,
+            "minimum": 5,
+            "description": "Output video duration in whole seconds, from 5 to 20. Defaults to `5`."
+          },
+          "resolution": {
+            "enum": [
+              "720p",
+              "1080p"
+            ],
+            "type": "string",
+            "default": "720p",
+            "description": "Output resolution tier: `720p` (default, 1280x704 at 16:9) or `1080p`."
+          },
+          "aspect_ratio": {
+            "enum": [
+              "auto",
+              "21:9",
+              "2:1",
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16",
+              "9:21"
+            ],
+            "type": "string",
+            "default": "auto",
+            "description": "Output aspect ratio. `auto` (default) lets the model choose the frame proportions."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200,
+              400,
+              401,
+              402,
+              403,
+              404,
+              408,
+              429,
+              500,
+              502,
+              503
+            ],
+            "type": "integer",
+            "example": 200,
+            "description": "Business status code. `200` means success; any other value means the request failed. Always check this field: some validation errors return HTTP 200 with `code: 400` in the body.\n\n- `200`: Success\n- `400`: Invalid request parameters\n- `401`: Missing or invalid API key\n- `402`: Insufficient credits\n- `403`: Permission denied\n- `404`: Resource not found\n- `408`: Request timeout\n- `429`: Rate limit exceeded\n- `500`: Internal server error\n- `502`: Upstream service error\n- `503`: Service unavailable\n\nSee [Error Codes](/api-manual/error-codes) for details."
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started",
+                  "running",
+                  "finished",
+                  "failed"
+                ],
+                "type": "string",
+                "example": "not_started",
+                "description": "Task status. Always `not_started` right after submission. Use [Query Task Status](/api-manual/task-management/status) or `callback_url` to get later states.\n\n- `not_started`: Queued, waiting to be processed\n- `running`: Being generated\n- `finished`: Completed; results are in `files` or `output`\n- `failed`: Failed; details are in `error_message`"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "task-unified-1796800000-example"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-10T12:00:00Z"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "prompt": "A red rally car drifts sideways through a hairpin bend in a snowy pine forest, a huge rooster tail of powder snow exploding across the camera. Inside, the co-driver yells pace notes, \"Left four, tightens, don't cut!\" over the screaming engine. A low trackside camera whips around as the car slides past inches away, chunks of snow hitting the lens. Sound: turbo whistle, engine roar, studded tires biting ice, snow spraying against the trees.",
+          "duration": 5,
+          "resolution": "720p",
+          "aspect_ratio": "16:9"
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "tiered",
+        "unit": "second",
+        "credits": null,
+        "formula": "duration * resolution_credits_per_second[resolution]",
+        "parameters": {
+          "duration": "Requested integer output seconds, 5-20; defaults to 5.",
+          "resolution": "Output resolution tier: 720p (default) or 1080p. Synchronized audio is included in the rate."
+        },
+        "input_credits": null,
+        "output_credits": null,
+        "resolution_credits_per_second": {
+          "720p": 20,
+          "1080p": 40
+        }
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "flux-3.1/image-to-video",
+      "tool_name": "poyo_flux_3_1_image_to_video",
+      "service_type": "generate",
+      "category": "video",
+      "title": "Flux 3.1 Image to Video",
+      "description": "Generate a 5-20 second video with synchronized audio from one starting frame image and a text prompt.",
+      "tags": [
+        "video"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "prompt",
+          "image_urls"
+        ],
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Describe the motion, camera behavior, dialogue, and ambient audio. Must contain non-whitespace text. Every generated video includes a synchronized audio track."
+          },
+          "duration": {
+            "type": "integer",
+            "default": 5,
+            "maximum": 20,
+            "minimum": 5,
+            "description": "Output video duration in whole seconds, from 5 to 20. Defaults to `5`."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 1,
+            "minItems": 1,
+            "description": "Exactly 1 starting frame image URL. PNG, JPEG, or WebP, up to 20 MB. Must be a publicly accessible HTTP or HTTPS link."
+          },
+          "resolution": {
+            "enum": [
+              "720p",
+              "1080p"
+            ],
+            "type": "string",
+            "default": "720p",
+            "description": "Output resolution tier: `720p` (default, 1280x704 at 16:9) or `1080p`."
+          },
+          "aspect_ratio": {
+            "enum": [
+              "auto",
+              "21:9",
+              "2:1",
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16",
+              "9:21"
+            ],
+            "type": "string",
+            "default": "auto",
+            "description": "Output aspect ratio. `auto` (default) lets the model choose the frame proportions."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200,
+              400,
+              401,
+              402,
+              403,
+              404,
+              408,
+              429,
+              500,
+              502,
+              503
+            ],
+            "type": "integer",
+            "example": 200,
+            "description": "Business status code. `200` means success; any other value means the request failed. Always check this field: some validation errors return HTTP 200 with `code: 400` in the body.\n\n- `200`: Success\n- `400`: Invalid request parameters\n- `401`: Missing or invalid API key\n- `402`: Insufficient credits\n- `403`: Permission denied\n- `404`: Resource not found\n- `408`: Request timeout\n- `429`: Rate limit exceeded\n- `500`: Internal server error\n- `502`: Upstream service error\n- `503`: Service unavailable\n\nSee [Error Codes](/api-manual/error-codes) for details."
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started",
+                  "running",
+                  "finished",
+                  "failed"
+                ],
+                "type": "string",
+                "example": "not_started",
+                "description": "Task status. Always `not_started` right after submission. Use [Query Task Status](/api-manual/task-management/status) or `callback_url` to get later states.\n\n- `not_started`: Queued, waiting to be processed\n- `running`: Being generated\n- `finished`: Completed; results are in `files` or `output`\n- `failed`: Failed; details are in `error_message`"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "task-unified-1796800000-example"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-10T12:00:00Z"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "prompt": "The dragon on the horizon lets out a ground-shaking roar and dives straight toward the knight, each wingbeat whipping up storms of embers. The knight raises the sword and braces as the dragon unleashes a torrent of fire that sweeps across the wheat field in a roaring wall of flame. Slow push-in on the knight, then the camera shakes violently as the dragon thunders overhead. Sound: dragon roar, crackling fire, wingbeats like thunder, armor clanking.",
+          "duration": 5,
+          "image_urls": [
+            "https://storage.poyo.ai/models/flux-3-1/examples/inputs/e3-knight-dragon-first-frame-4de0bb4e2c7b.png"
+          ],
+          "resolution": "720p",
+          "aspect_ratio": "16:9"
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "tiered",
+        "unit": "second",
+        "credits": null,
+        "formula": "duration * resolution_credits_per_second[resolution]",
+        "parameters": {
+          "duration": "Requested integer output seconds, 5-20; defaults to 5.",
+          "resolution": "Output resolution tier: 720p (default) or 1080p. Synchronized audio is included in the rate."
+        },
+        "input_credits": null,
+        "output_credits": null,
+        "resolution_credits_per_second": {
+          "720p": 24,
+          "1080p": 44
+        }
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "flux-3.1/reference-to-video",
+      "tool_name": "poyo_flux_3_1_reference_to_video",
+      "service_type": "generate",
+      "category": "video",
+      "title": "Flux 3.1 Reference to Video",
+      "description": "Generate a 5-20 second video with synchronized audio from 1-8 combined image, video, and audio references and a text prompt.",
+      "tags": [
+        "video"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "prompt"
+        ],
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Describe the scene, motion, camera behavior, dialogue, ambient audio, and how to use the supplied references. Must contain non-whitespace text. Every generated video includes a synchronized audio track."
+          },
+          "duration": {
+            "type": "integer",
+            "default": 5,
+            "maximum": 20,
+            "minimum": 5,
+            "description": "Output video duration in whole seconds, from 5 to 20. Defaults to `5`."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "description": "Up to 8 reference image URLs (PNG, JPEG, or WebP, up to 20 MB each). Provide 1-8 total references across `image_urls`, `reference_video_urls`, and `reference_audio_urls` combined. Each URL must be a publicly accessible HTTP or HTTPS link."
+          },
+          "resolution": {
+            "enum": [
+              "720p",
+              "1080p"
+            ],
+            "type": "string",
+            "default": "720p",
+            "description": "Output resolution tier: `720p` (default, 1280x704 at 16:9) or `1080p`."
+          },
+          "aspect_ratio": {
+            "enum": [
+              "auto",
+              "21:9",
+              "2:1",
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16",
+              "9:21"
+            ],
+            "type": "string",
+            "default": "auto",
+            "description": "Output aspect ratio. `auto` (default) lets the model choose the frame proportions."
+          },
+          "reference_audio_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "description": "Up to 8 reference audio URLs in WAV, MP3, M4A, FLAC, or OGG format (each up to 20 MB and up to 60 seconds long; the first 20 seconds of each clip are used). Provide 1-8 total references across `image_urls`, `reference_video_urls`, and `reference_audio_urls` combined. Each URL must be a publicly accessible HTTP or HTTPS link."
+          },
+          "reference_video_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "description": "Up to 8 reference MP4 video URLs (up to 50 MB each; the first 20 seconds of each video are used). Provide 1-8 total references across `image_urls`, `reference_video_urls`, and `reference_audio_urls` combined. Each URL must be a publicly accessible HTTP or HTTPS link."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200,
+              400,
+              401,
+              402,
+              403,
+              404,
+              408,
+              429,
+              500,
+              502,
+              503
+            ],
+            "type": "integer",
+            "example": 200,
+            "description": "Business status code. `200` means success; any other value means the request failed. Always check this field: some validation errors return HTTP 200 with `code: 400` in the body.\n\n- `200`: Success\n- `400`: Invalid request parameters\n- `401`: Missing or invalid API key\n- `402`: Insufficient credits\n- `403`: Permission denied\n- `404`: Resource not found\n- `408`: Request timeout\n- `429`: Rate limit exceeded\n- `500`: Internal server error\n- `502`: Upstream service error\n- `503`: Service unavailable\n\nSee [Error Codes](/api-manual/error-codes) for details."
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started",
+                  "running",
+                  "finished",
+                  "failed"
+                ],
+                "type": "string",
+                "example": "not_started",
+                "description": "Task status. Always `not_started` right after submission. Use [Query Task Status](/api-manual/task-management/status) or `callback_url` to get later states.\n\n- `not_started`: Queued, waiting to be processed\n- `running`: Being generated\n- `finished`: Completed; results are in `files` or `output`\n- `failed`: Failed; details are in `error_message`"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "task-unified-1796800000-example"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-10T12:00:00Z"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "prompt": "The woman from image 1 stands in a rain-soaked neon alley at night, red and cyan signs reflecting in the puddles around her boots. She steps out of the drifting steam toward the camera, looks straight into the lens and delivers audio 1, lip-synced to every word. Rain streams off her coat, an elevated train thunders overhead and the signs flicker. Slow dolly-in to a close-up on her face for the final word. Keep her face, scar and silver hair exactly as in image 1.",
+          "duration": 6,
+          "image_urls": [
+            "https://storage.poyo.ai/models/flux-3-1/examples/inputs/e4-silver-bob-character-43ff55f7bee5.png"
+          ],
+          "resolution": "720p",
+          "aspect_ratio": "16:9",
+          "reference_audio_urls": [
+            "https://storage.poyo.ai/models/flux-3-1/examples/inputs/e4-warning-speech-0cb218855c18.mp3"
+          ]
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "tiered",
+        "unit": "second",
+        "credits": null,
+        "formula": "duration * resolution_credits_per_second[resolution]",
+        "parameters": {
+          "duration": "Requested integer output seconds, 5-20; defaults to 5.",
+          "resolution": "Output resolution tier: 720p (default) or 1080p. Synchronized audio is included in the rate."
+        },
+        "input_credits": null,
+        "output_credits": null,
+        "resolution_credits_per_second": {
+          "720p": 26,
+          "1080p": 46
+        }
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "flux-3.1/text-to-video",
+      "tool_name": "poyo_flux_3_1_text_to_video",
+      "service_type": "generate",
+      "category": "video",
+      "title": "Flux 3.1 Text to Video",
+      "description": "Generate a 5-20 second video with synchronized audio from a text prompt.",
+      "tags": [
+        "video"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "prompt"
+        ],
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Describe the scene, motion, camera behavior, dialogue, and ambient audio. Must contain non-whitespace text. Every generated video includes a synchronized audio track."
+          },
+          "duration": {
+            "type": "integer",
+            "default": 5,
+            "maximum": 20,
+            "minimum": 5,
+            "description": "Output video duration in whole seconds, from 5 to 20. Defaults to `5`."
+          },
+          "resolution": {
+            "enum": [
+              "720p",
+              "1080p"
+            ],
+            "type": "string",
+            "default": "720p",
+            "description": "Output resolution tier: `720p` (default, 1280x704 at 16:9) or `1080p`."
+          },
+          "aspect_ratio": {
+            "enum": [
+              "auto",
+              "21:9",
+              "2:1",
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16",
+              "9:21"
+            ],
+            "type": "string",
+            "default": "auto",
+            "description": "Output aspect ratio. `auto` (default) lets the model choose the frame proportions."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200,
+              400,
+              401,
+              402,
+              403,
+              404,
+              408,
+              429,
+              500,
+              502,
+              503
+            ],
+            "type": "integer",
+            "example": 200,
+            "description": "Business status code. `200` means success; any other value means the request failed. Always check this field: some validation errors return HTTP 200 with `code: 400` in the body.\n\n- `200`: Success\n- `400`: Invalid request parameters\n- `401`: Missing or invalid API key\n- `402`: Insufficient credits\n- `403`: Permission denied\n- `404`: Resource not found\n- `408`: Request timeout\n- `429`: Rate limit exceeded\n- `500`: Internal server error\n- `502`: Upstream service error\n- `503`: Service unavailable\n\nSee [Error Codes](/api-manual/error-codes) for details."
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started",
+                  "running",
+                  "finished",
+                  "failed"
+                ],
+                "type": "string",
+                "example": "not_started",
+                "description": "Task status. Always `not_started` right after submission. Use [Query Task Status](/api-manual/task-management/status) or `callback_url` to get later states.\n\n- `not_started`: Queued, waiting to be processed\n- `running`: Being generated\n- `finished`: Completed; results are in `files` or `output`\n- `failed`: Failed; details are in `error_message`"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "task-unified-1796800000-example"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-10T12:00:00Z"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "prompt": "Night storm on the North Sea. A Viking longship crests a towering black wave, its carved dragon-head prow rearing into the sky as lightning splits the clouds and turns the whole ocean white. Rain whips across the deck; oarsmen haul in rhythm while a bearded captain in a soaked wolf-fur cloak grips the mast and roars, \"Pull! Pull, or the sea takes us all!\" The ship slams down into the trough and a wall of spray bursts over the camera. Low tracking shot skimming the water, then a fast crane up as the next wave rises. Sound: crashing surf, howling wind, cracks of thunder, war drums pounding with every oar stroke, the captain's shout cutting through the storm.",
+          "duration": 8,
+          "resolution": "720p",
+          "aspect_ratio": "16:9"
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "tiered",
+        "unit": "second",
+        "credits": null,
+        "formula": "duration * resolution_credits_per_second[resolution]",
+        "parameters": {
+          "duration": "Requested integer output seconds, 5-20; defaults to 5.",
+          "resolution": "Output resolution tier: 720p (default) or 1080p. Synchronized audio is included in the rate."
+        },
+        "input_credits": null,
+        "output_credits": null,
+        "resolution_credits_per_second": {
+          "720p": 24,
+          "1080p": 44
         }
       },
       "status": "stable"
