@@ -1,5 +1,5 @@
 {
-  "schema_version": "v1-7c7c94497e7e",
+  "schema_version": "v1-c483eae075dd",
   "items": [
     {
       "model_id": "hunyuan-3d/v3.1/pro/image-to-3d",
@@ -24075,6 +24075,1487 @@
       "status": "stable"
     },
     {
+      "model_id": "midjourney",
+      "tool_name": "poyo_midjourney",
+      "service_type": "generate",
+      "category": "image",
+      "title": "Midjourney",
+      "description": "Generate stylized illustrations, editorial photography, anime art, and seamless textures from text prompts or up to 4 reference images across Midjourney versions 5.1 through 8.2 and Niji 6 through 8. Supports Relax, Fast, and Turbo speeds, HD mode, 24-image Draft mode, style/character/depth references, and trailing inline flags.",
+      "tags": [
+        "image",
+        "text-to-image",
+        "image-to-image",
+        "midjourney"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "prompt"
+        ],
+        "properties": {
+          "dw": {
+            "type": "number",
+            "maximum": 100,
+            "minimum": 0,
+            "description": "Depth reference weight (integer or decimal). Range: 0-100. Provide together with dref. Applies to versions 8.2, 8.1, 7, 6.1, 5.2, 5.1, niji 7, and niji 6."
+          },
+          "hd": {
+            "type": "boolean",
+            "default": false,
+            "description": "Enables high-definition generation with enhanced detail. Applies to versions 8.2, 8.1, and niji 8 with size ratios from 1:4 to 4:1. Use hd and draft independently. Defaults to false."
+          },
+          "iw": {
+            "type": "number",
+            "maximum": 3,
+            "minimum": 0,
+            "description": "Image prompt weight. Provide together with image_urls. Range: 0-3 for versions 8.2, 8.1, 7, 6.1, 5.2, and 5.1; Range: 0-2 for niji 8, niji 7, and niji 6."
+          },
+          "sw": {
+            "type": "integer",
+            "maximum": 1000,
+            "minimum": 0,
+            "description": "Style reference weight. Range: 0-1000. Provide together with sref."
+          },
+          "exp": {
+            "type": "integer",
+            "maximum": 100,
+            "minimum": 0,
+            "description": "Experimental aesthetics intensity. Range: 0-100. Applies to version 8.2."
+          },
+          "raw": {
+            "type": "boolean",
+            "default": false,
+            "description": "Enables raw mode for closer literal prompt adherence and lighter default stylization. Defaults to false."
+          },
+          "dref": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "description": "Optional array of 1 to 4 publicly accessible HTTP or HTTPS depth reference image URLs. Applies to versions 8.2, 8.1, 7, 6.1, 5.2, 5.1, niji 7, and niji 6. Pass as an array, including for a single image."
+          },
+          "seed": {
+            "type": "integer",
+            "maximum": 4294967295,
+            "minimum": 0,
+            "description": "Random seed for reproducible composition. Range: 0-4294967295."
+          },
+          "size": {
+            "type": "string",
+            "default": "1:1",
+            "description": "Output aspect ratio formatted as positive integers width:height, between 1:14 and 14:1. When hd is true, supported ratios span 1:4 to 4:1. Defaults to 1:1."
+          },
+          "sref": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "description": "Optional array of 1 to 4 style references, where each item is either a publicly accessible HTTP or HTTPS image URL or a Midjourney style code. Pass as an array, including for a single entry."
+          },
+          "stop": {
+            "type": "integer",
+            "maximum": 100,
+            "minimum": 10,
+            "description": "Early rendering stop percentage for softer detail. Range: 10-100. Applies to versions 6.1, 5.2, and 5.1."
+          },
+          "tile": {
+            "type": "boolean",
+            "default": false,
+            "description": "Generates seamless repeating tile patterns. Defaults to false."
+          },
+          "chaos": {
+            "type": "integer",
+            "maximum": 100,
+            "minimum": 0,
+            "description": "Variation across the generated images. Range: 0-100."
+          },
+          "draft": {
+            "type": "boolean",
+            "default": false,
+            "description": "Enables draft mode, returning 24 preview images at 512x512 plus the combined grid image. Applies to versions 8.2, 8.1, 7, and niji 8. Use draft and hd independently. Defaults to false."
+          },
+          "speed": {
+            "enum": [
+              "relax",
+              "fast",
+              "turbo"
+            ],
+            "type": "string",
+            "default": "fast",
+            "description": "Generation speed tier: relax, fast, or turbo. Defaults to fast. relax and fast apply to all versions; turbo applies to 7, 6.1, 5.2, 5.1, niji 7, and niji 6."
+          },
+          "style": {
+            "enum": [
+              "raw"
+            ],
+            "type": "string",
+            "description": "Style preset (\"raw\"). For version 8.2, set raw: true to enable raw mode; style \"raw\" applies to versions 8.1, 7, 6.1, 5.2, 5.1, niji 8, niji 7, and niji 6."
+          },
+          "weird": {
+            "type": "integer",
+            "maximum": 3000,
+            "minimum": 0,
+            "description": "Experimental and unconventional visual aesthetics. Range: 0-3000."
+          },
+          "prompt": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "description": "Text prompt describing the image to generate, 1 to 4,000 characters after trimming leading and trailing whitespace. Recognized trailing inline flags (--ar/--aspect, --v/--version, --niji, --s/--stylize, --c/--chaos, --w/--weird, --seed, --no, --raw, --style, --tile, --draft, --hd, --q/--quality, --sref, --sw, --iw, --dref, --dw, --stop, --exp, --relax, --fast, --turbo) are parsed into their corresponding fields; explicit JSON fields take precedence."
+          },
+          "quality": {
+            "oneOf": [
+              {
+                "enum": [
+                  "0.25",
+                  "0.5",
+                  "1",
+                  "2"
+                ],
+                "type": "string"
+              },
+              {
+                "enum": [
+                  0.25,
+                  0.5,
+                  1,
+                  2
+                ],
+                "type": "number"
+              }
+            ],
+            "description": "Rendering quality level. Accepts \"0.25\", \"0.5\", \"1\", or \"2\" as a string or number. Applies to versions 7, 6.1, 5.2, 5.1, niji 7, and niji 6."
+          },
+          "stylize": {
+            "type": "integer",
+            "maximum": 1000,
+            "minimum": 0,
+            "description": "Artistic stylization strength. Range: 0-1000."
+          },
+          "version": {
+            "enum": [
+              "8.2",
+              "8.1",
+              "7",
+              "6.1",
+              "5.2",
+              "5.1",
+              "niji 8",
+              "niji 7",
+              "niji 6"
+            ],
+            "type": "string",
+            "default": "8.2",
+            "description": "Midjourney model version. Defaults to 8.2."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "description": "Optional array of 1 to 4 publicly accessible HTTP or HTTPS image URLs used as image prompts (up to 12 MiB per image). Pass as an array, including for a single image."
+          },
+          "negative_prompt": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "Visual elements to omit from the generated image (equivalent to --no), up to 1,000 characters. Applies to versions 8.2, 8.1, 7, 6.1, 5.2, 5.1, niji 8, and niji 7."
+          },
+          "enable_safety_checker": {
+            "type": "boolean",
+            "default": true,
+            "description": "Enables content safety checking. Defaults to true."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200
+            ],
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "task-unified-1796900000-mj82a1b2"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-10T10:30:00"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "exp": 20,
+          "size": "16:9",
+          "speed": "fast",
+          "prompt": "Sunlit botanical conservatory filled with towering ferns and wrought-iron arches, warm morning mist streaming through arched glass panes, 35mm film photography",
+          "stylize": 250,
+          "version": "8.2"
+        },
+        {
+          "iw": 1.5,
+          "sw": 120,
+          "size": "3:2",
+          "sref": [
+            "https://storage.poyo.ai/models/midjourney/examples/mj-imagine-hd-emerald-frog-ffe1459d7f2c.png"
+          ],
+          "prompt": "Autumn ceramic studio table with hand-thrown tea vessels, warm golden hour sunlight, shallow depth of field",
+          "version": "8.2",
+          "image_urls": [
+            "https://storage.poyo.ai/models/midjourney/examples/mj-imagine-hd-emerald-frog-ffe1459d7f2c.png"
+          ]
+        },
+        {
+          "hd": true,
+          "size": "3:2",
+          "prompt": "Aerial view of terraced coastal tea fields at dawn, wisps of sea fog drifting between emerald ridges, fine-art landscape photography",
+          "version": "8.2"
+        },
+        {
+          "size": "1:1",
+          "draft": true,
+          "prompt": "Minimalist brass desk lamp shaped like an origami crane on a travertine plinth, clean studio lighting",
+          "version": "8.2"
+        },
+        {
+          "prompt": "Rainy night alley in Kyoto illuminated by warm paper lanterns reflecting on wet cobblestones --ar 2:3 --v 7 --s 300 --q 2"
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "tiered",
+        "unit": "task",
+        "credits": null,
+        "formula": "speed_credits[speed]; defaults to fast (11 credits); hd, draft, and quality share the same speed tier price",
+        "input_credits": null,
+        "speed_credits": {
+          "fast": 11,
+          "relax": 9,
+          "turbo": 20
+        },
+        "output_credits": null
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "midjourney-blend",
+      "tool_name": "poyo_midjourney_blend",
+      "service_type": "generate",
+      "category": "image",
+      "title": "Midjourney Blend",
+      "description": "Merge concepts, colors, and aesthetics from 2 to 4 input images into four cohesive new images in 1:1, 2:3, or 3:2 aspect ratios.",
+      "tags": [
+        "image",
+        "image-to-image",
+        "blend",
+        "midjourney"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "image_urls"
+        ],
+        "properties": {
+          "size": {
+            "enum": [
+              "1:1",
+              "2:3",
+              "3:2"
+            ],
+            "type": "string",
+            "default": "1:1",
+            "description": "Output aspect ratio: `1:1` (default, square), `2:3` (portrait), or `3:2` (landscape)."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 4,
+            "minItems": 2,
+            "description": "2 to 4 publicly accessible HTTP or HTTPS image URLs to blend (up to 12 MiB per image)."
+          },
+          "enable_safety_checker": {
+            "type": "boolean",
+            "default": true,
+            "description": "Enables content safety checking. Defaults to `true`."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200
+            ],
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "task-unified-1796900000-mj82a1b2"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-10T10:30:00"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "size": "1:1",
+          "image_urls": [
+            "https://storage.poyo.ai/models/midjourney/examples/mj-imagine-hd-emerald-frog-ffe1459d7f2c.png",
+            "https://storage.poyo.ai/models/midjourney/examples/mj-imagine-storm-cliff-be2ba9ea5611.png"
+          ]
+        },
+        {
+          "size": "3:2",
+          "image_urls": [
+            "https://storage.poyo.ai/models/midjourney/examples/mj-imagine-hd-emerald-frog-ffe1459d7f2c.png",
+            "https://storage.poyo.ai/models/midjourney/examples/mj-imagine-storm-cliff-be2ba9ea5611.png",
+            "https://storage.poyo.ai/models/midjourney/examples/mj-imagine-niji8-rooftop-c90b85cd47d9.png"
+          ]
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "fixed",
+        "unit": "task",
+        "credits": 11,
+        "formula": "11 credits per blend task (returns 4 single images and 1 grid image)",
+        "input_credits": null,
+        "output_credits": null
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "midjourney-describe",
+      "tool_name": "poyo_midjourney_describe",
+      "service_type": "generate",
+      "category": "image",
+      "title": "Midjourney Describe",
+      "description": "Analyze a single publicly accessible image and return a text description in the structured task output.",
+      "tags": [
+        "image",
+        "image-to-text",
+        "describe",
+        "midjourney"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "image_urls"
+        ],
+        "properties": {
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 1,
+            "minItems": 1,
+            "description": "Exactly 1 publicly accessible HTTP or HTTPS image URL (up to 12 MiB). Pass as an array."
+          },
+          "enable_safety_checker": {
+            "type": "boolean",
+            "default": true,
+            "description": "Enables content safety checking. Defaults to `true`."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200
+            ],
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "task-unified-1796900000-mj82a1b2"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-10T10:30:00"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "image_urls": [
+            "https://storage.poyo.ai/models/midjourney/examples/mj-imagine-hd-emerald-frog-ffe1459d7f2c.png"
+          ]
+        },
+        {
+          "image_urls": [
+            "https://storage.poyo.ai/models/midjourney/examples/mj-imagine-storm-cliff-be2ba9ea5611.png"
+          ]
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "fixed",
+        "unit": "task",
+        "credits": 11,
+        "formula": "11 credits per describe task",
+        "input_credits": null,
+        "output_credits": null
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "midjourney-edit",
+      "tool_name": "poyo_midjourney_edit",
+      "service_type": "generate",
+      "category": "image",
+      "title": "Midjourney Edit",
+      "description": "Edit or compose 1 to 4 reference images using natural-language prompt instructions across Midjourney versions 8.2, 8.1, and Niji 8.",
+      "tags": [
+        "image",
+        "image-editing",
+        "image-to-image",
+        "midjourney"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "prompt",
+          "image_urls"
+        ],
+        "properties": {
+          "raw": {
+            "type": "boolean",
+            "default": false,
+            "description": "Enables raw mode for closer prompt adherence and lighter default stylization. Defaults to `false`."
+          },
+          "seed": {
+            "type": "integer",
+            "maximum": 4294967295,
+            "minimum": 0,
+            "description": "Random seed from `0` to `4294967295` for repeatable visual composition."
+          },
+          "size": {
+            "type": "string",
+            "default": "1:1",
+            "description": "Output aspect ratio in `w:h` positive integer format with a ratio between `1:14` and `14:1`. Defaults to `1:1`."
+          },
+          "prompt": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "description": "Text prompt describing the edit to apply. Must contain 1 to 4,000 characters after trimming leading and trailing whitespace."
+          },
+          "stylize": {
+            "type": "integer",
+            "maximum": 1000,
+            "minimum": 0,
+            "description": "Controls the strength of Midjourney's default aesthetic stylization, from `0` to `1000`."
+          },
+          "version": {
+            "enum": [
+              "8.2",
+              "8.1",
+              "niji 8"
+            ],
+            "type": "string",
+            "default": "8.2",
+            "description": "Midjourney model version: `8.2` (default), `8.1`, or `niji 8`."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "description": "1 to 4 publicly accessible HTTP or HTTPS image URLs (up to 12 MiB per image). Pass as an array, including for a single image."
+          },
+          "negative_prompt": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "Comma-separated visual elements or attributes to exclude from the edited output, up to 1,000 characters."
+          },
+          "enable_safety_checker": {
+            "type": "boolean",
+            "default": true,
+            "description": "Enables content safety checking. Defaults to `true`."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200
+            ],
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "task-unified-1796900000-mj82a1b2"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-10T10:30:00"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "size": "16:9",
+          "prompt": "Transform the ceramic workshop table into a warm sunset studio scene, deep cobalt glaze on the stoneware bowls, soft amber rim light, editorial photography",
+          "stylize": 250,
+          "version": "8.2",
+          "image_urls": [
+            "https://storage.poyo.ai/models/midjourney/examples/mj-imagine-hd-emerald-frog-ffe1459d7f2c.png"
+          ]
+        },
+        {
+          "raw": true,
+          "seed": 42,
+          "size": "3:2",
+          "prompt": "Hand-painted anime background merging the sunlit ceramic workshop table with floating dandelion seeds drifting through an open window, crisp line art",
+          "version": "niji 8",
+          "image_urls": [
+            "https://storage.poyo.ai/models/midjourney/examples/mj-imagine-hd-emerald-frog-ffe1459d7f2c.png",
+            "https://storage.poyo.ai/models/midjourney/examples/mj-imagine-storm-cliff-be2ba9ea5611.png"
+          ],
+          "negative_prompt": "blurry, watermark, text"
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "fixed",
+        "unit": "task",
+        "credits": 11,
+        "formula": "11 credits per edit task (returns 4 single images and 1 grid image)",
+        "input_credits": null,
+        "output_credits": null
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "midjourney-inpaint",
+      "tool_name": "poyo_midjourney_inpaint",
+      "service_type": "generate",
+      "category": "image",
+      "title": "Midjourney Inpaint",
+      "description": "Repaint targeted regions of a selected 1:1 standard Midjourney image using a black-and-white mask (white marks the region to repaint, black preserves) and an optional prompt.",
+      "tags": [
+        "image",
+        "inpainting",
+        "image-editing",
+        "midjourney"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "task_id",
+          "index",
+          "mask_url"
+        ],
+        "properties": {
+          "index": {
+            "type": "integer",
+            "maximum": 4,
+            "minimum": 1,
+            "description": "1-based index (`1` to `4`) selecting which image from the parent task to repaint."
+          },
+          "prompt": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "description": "Optional text prompt describing what to generate inside the white masked areas, 1 to 4,000 characters. Leave `prompt` empty to inherit the parent task's original prompt."
+          },
+          "task_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "PoYo task ID of a completed `1:1` standard-quality 4-image Midjourney parent task created under the same account within the last 72 hours."
+          },
+          "mask_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Publicly accessible HTTP or HTTPS URL of a mask image (PNG, JPEG, or WebP, up to 12 MiB). White areas mark the regions to repaint and black areas mark the regions to preserve."
+          },
+          "enable_safety_checker": {
+            "type": "boolean",
+            "default": true,
+            "description": "Enables content safety checking. Defaults to `true`."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200
+            ],
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "task-unified-1796900000-mj82a1b2"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-10T10:30:00"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "index": 1,
+          "prompt": "A glazed celadon teapot with a curved bamboo handle resting on the cedar table, warm morning light",
+          "task_id": "task-unified-1796812200-uyujaw3d",
+          "mask_url": "https://storage.poyo.ai/models/midjourney/examples/mj-inpaint-mask-617b6e0f66a4.png"
+        },
+        {
+          "index": 2,
+          "task_id": "task-unified-1796812200-uyujaw3d",
+          "mask_url": "https://storage.poyo.ai/models/midjourney/examples/mj-inpaint-mask-617b6e0f66a4.png"
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "fixed",
+        "unit": "task",
+        "credits": 11,
+        "formula": "11 credits per inpaint task (returns 4 single images and 1 grid image)",
+        "input_credits": null,
+        "output_credits": null
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "midjourney-pan",
+      "tool_name": "poyo_midjourney_pan",
+      "service_type": "generate",
+      "category": "image",
+      "title": "Midjourney Pan",
+      "description": "Extend a selected image from a completed standard Midjourney task in one direction (left, right, up, or down) to expand the scene seamlessly.",
+      "tags": [
+        "image",
+        "outpainting",
+        "image-editing",
+        "midjourney"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "task_id",
+          "index",
+          "direction"
+        ],
+        "properties": {
+          "index": {
+            "type": "integer",
+            "maximum": 4,
+            "minimum": 1,
+            "description": "1-based index (1-4) of the image to pan from the parent task, matching data.index in the parent task's files array."
+          },
+          "task_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "PoYo task ID of a completed standard-resolution (hd: false) 4-image Midjourney task generated with version 8.2, 8.1, 7, 6.1, niji 8, niji 7, or niji 6, belonging to the same account and created within the past 72 hours."
+          },
+          "direction": {
+            "enum": [
+              "left",
+              "right",
+              "up",
+              "down"
+            ],
+            "type": "string",
+            "description": "Direction in which to extend the canvas: left, right, up, or down."
+          },
+          "enable_safety_checker": {
+            "type": "boolean",
+            "default": true,
+            "description": "Enables content safety checking. Defaults to true."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200
+            ],
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "task-unified-1796900000-mj82a1b2"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-10T10:30:00"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "index": 1,
+          "task_id": "task-unified-1796900000-mj82a1b2",
+          "direction": "left"
+        },
+        {
+          "index": 3,
+          "task_id": "task-unified-1796900000-mj82a1b2",
+          "direction": "up"
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "fixed",
+        "unit": "task",
+        "credits": 11,
+        "formula": "11 credits per pan task (returns 4 single images and 1 grid image)",
+        "input_credits": null,
+        "output_credits": null
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "midjourney-remix",
+      "tool_name": "poyo_midjourney_remix",
+      "service_type": "generate",
+      "category": "image",
+      "title": "Midjourney Remix",
+      "description": "Re-render a selected image from a completed Midjourney 8.2, 8.1, or Niji 8 parent task with subtle or strong remix strength while keeping the parent prompt.",
+      "tags": [
+        "image",
+        "image-to-image",
+        "remix",
+        "midjourney"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "task_id",
+          "index"
+        ],
+        "properties": {
+          "index": {
+            "type": "integer",
+            "maximum": 4,
+            "minimum": 1,
+            "description": "1-based index (`1` to `4`) selecting which image from the parent task to remix."
+          },
+          "task_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "PoYo task ID of a completed 4-image Midjourney parent task created under the same account within the last 72 hours using version `8.2`, `8.1`, or `niji 8`."
+          },
+          "strength": {
+            "enum": [
+              "subtle",
+              "strong"
+            ],
+            "type": "string",
+            "default": "subtle",
+            "description": "Remix intensity: `subtle` (default) preserves the overall layout with fine refinements; `strong` produces bolder compositional shifts."
+          },
+          "enable_safety_checker": {
+            "type": "boolean",
+            "default": true,
+            "description": "Enables content safety checking. Defaults to `true`."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200
+            ],
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "task-unified-1796900000-mj82a1b2"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-10T10:30:00"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "index": 1,
+          "task_id": "task-unified-1796812200-uyujaw3d",
+          "strength": "subtle"
+        },
+        {
+          "index": 3,
+          "task_id": "task-unified-1796812200-uyujaw3d",
+          "strength": "strong"
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "fixed",
+        "unit": "task",
+        "credits": 11,
+        "formula": "11 credits per remix task (returns 4 single images and 1 grid image)",
+        "input_credits": null,
+        "output_credits": null
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "midjourney-reroll",
+      "tool_name": "poyo_midjourney_reroll",
+      "service_type": "generate",
+      "category": "image",
+      "title": "Midjourney Reroll",
+      "description": "Re-run a completed Midjourney generation task with the same prompt and settings to produce four fresh image compositions and a new combined grid.",
+      "tags": [
+        "image",
+        "image-to-image",
+        "reroll",
+        "midjourney"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "task_id"
+        ],
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "PoYo task ID of a completed midjourney generation task belonging to the same account and created within the past 72 hours."
+          },
+          "enable_safety_checker": {
+            "type": "boolean",
+            "default": true,
+            "description": "Enables content safety checking. Defaults to true."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200
+            ],
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "task-unified-1796900000-mj82a1b2"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-10T10:30:00"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "task_id": "task-unified-1796900000-mj82a1b2"
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "fixed",
+        "unit": "task",
+        "credits": 11,
+        "formula": "11 credits per reroll task (returns 4 single images and 1 grid image)",
+        "input_credits": null,
+        "output_credits": null
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "midjourney-upscale",
+      "tool_name": "poyo_midjourney_upscale",
+      "service_type": "generate",
+      "category": "image",
+      "title": "Midjourney Upscale",
+      "description": "Upscale a selected image (index 1 to 4) from a completed Midjourney 8.2, 8.1, 7, or Niji 8 task to 2x high definition using subtle or creative detail enhancement.",
+      "tags": [
+        "image",
+        "upscale",
+        "image-editing",
+        "midjourney"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "task_id",
+          "index"
+        ],
+        "properties": {
+          "mode": {
+            "enum": [
+              "subtle",
+              "creative"
+            ],
+            "type": "string",
+            "default": "subtle",
+            "description": "Upscaling style: subtle preserves the source details closely; creative adds richer textures and refined details. Defaults to subtle."
+          },
+          "index": {
+            "type": "integer",
+            "maximum": 4,
+            "minimum": 1,
+            "description": "1-based index (1-4) of the image to upscale from the parent task, matching data.index in the parent task's files array."
+          },
+          "task_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "PoYo task ID of a completed standard 4-image Midjourney task generated with version 8.2, 8.1, 7, or niji 8, belonging to the same account and created within the past 72 hours."
+          },
+          "enable_safety_checker": {
+            "type": "boolean",
+            "default": true,
+            "description": "Enables content safety checking. Defaults to true."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200
+            ],
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "task-unified-1796900000-mj82a1b2"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-10T10:30:00"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "mode": "subtle",
+          "index": 2,
+          "task_id": "task-unified-1796900000-mj82a1b2"
+        },
+        {
+          "mode": "creative",
+          "index": 4,
+          "task_id": "task-unified-1796900000-mj82a1b2"
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "fixed",
+        "unit": "task",
+        "credits": 11,
+        "formula": "11 credits per 2x high-definition upscale task",
+        "input_credits": null,
+        "output_credits": null
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "midjourney-variation",
+      "tool_name": "poyo_midjourney_variation",
+      "service_type": "generate",
+      "category": "image",
+      "title": "Midjourney Variation",
+      "description": "Generate four subtle or strong visual variations from a selected image (index 1 to 4) of a completed Midjourney task created within the past 72 hours.",
+      "tags": [
+        "image",
+        "image-to-image",
+        "variation",
+        "midjourney"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "task_id",
+          "index"
+        ],
+        "properties": {
+          "index": {
+            "type": "integer",
+            "maximum": 4,
+            "minimum": 1,
+            "description": "1-based index (1-4) of the image to vary from the parent task, matching data.index in the parent task's files array."
+          },
+          "task_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "PoYo task ID of a completed standard 4-image Midjourney task generated with fast or relax speed, belonging to the same account and created within the past 72 hours."
+          },
+          "strength": {
+            "enum": [
+              "subtle",
+              "strong"
+            ],
+            "type": "string",
+            "default": "subtle",
+            "description": "Variation intensity: subtle preserves the core layout while refining details; strong introduces broader compositional changes. Defaults to subtle."
+          },
+          "enable_safety_checker": {
+            "type": "boolean",
+            "default": true,
+            "description": "Enables content safety checking. Defaults to true."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200
+            ],
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "task-unified-1796900000-mj82a1b2"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-10T10:30:00"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "index": 1,
+          "task_id": "task-unified-1796900000-mj82a1b2",
+          "strength": "subtle"
+        },
+        {
+          "index": 3,
+          "task_id": "task-unified-1796900000-mj82a1b2",
+          "strength": "strong"
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "fixed",
+        "unit": "task",
+        "credits": 11,
+        "formula": "11 credits per task (returns 4 single images and 1 grid image)",
+        "input_credits": null,
+        "output_credits": null
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "midjourney-zoom",
+      "tool_name": "poyo_midjourney_zoom",
+      "service_type": "generate",
+      "category": "image",
+      "title": "Midjourney Zoom",
+      "description": "Expand the canvas outward around a selected image from a completed Midjourney task at 1.5x or 2x zoom ratio while preserving the centered subject.",
+      "tags": [
+        "image",
+        "outpainting",
+        "image-editing",
+        "midjourney"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "task_id",
+          "index"
+        ],
+        "properties": {
+          "index": {
+            "type": "integer",
+            "maximum": 4,
+            "minimum": 1,
+            "description": "1-based index (1-4) of the image to zoom out from the parent task, matching data.index in the parent task's files array."
+          },
+          "task_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "PoYo task ID of a completed standard 4-image Midjourney task generated with fast or relax speed, belonging to the same account and created within the past 72 hours."
+          },
+          "zoom_ratio": {
+            "enum": [
+              1.5,
+              2
+            ],
+            "type": "number",
+            "default": 2,
+            "description": "Zoom-out expansion factor: 1.5 or 2. Defaults to 2."
+          },
+          "enable_safety_checker": {
+            "type": "boolean",
+            "default": true,
+            "description": "Enables content safety checking. Defaults to true."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200
+            ],
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "task-unified-1796900000-mj82a1b2"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-10T10:30:00"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "index": 1,
+          "task_id": "task-unified-1796900000-mj82a1b2",
+          "zoom_ratio": 2
+        },
+        {
+          "index": 2,
+          "task_id": "task-unified-1796900000-mj82a1b2",
+          "zoom_ratio": 1.5
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "fixed",
+        "unit": "task",
+        "credits": 11,
+        "formula": "11 credits per zoom task (returns 4 single images and 1 grid image)",
+        "input_credits": null,
+        "output_credits": null
+      },
+      "status": "stable"
+    },
+    {
       "model_id": "minimax-h3-image",
       "tool_name": "poyo_minimax_h3_image",
       "service_type": "generate",
@@ -46369,6 +47850,178 @@
         "input_credits": null,
         "output_credits": null,
         "credits_per_second": 14
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "midjourney-video",
+      "tool_name": "poyo_midjourney_video",
+      "service_type": "generate",
+      "category": "video",
+      "title": "Midjourney Video",
+      "description": "Animate a selected image from a recent Midjourney task or a standalone first-frame image into 1, 2, or 4 approximately 5-second video clips at 480p or 720p with optional motion, prompt, and end-frame guidance.",
+      "tags": [
+        "video",
+        "image-to-video",
+        "midjourney"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "index": {
+            "type": "integer",
+            "maximum": 4,
+            "minimum": 1,
+            "description": "Parent task mode: 1-based index (`1` to `4`) selecting which image from `task_id` to animate."
+          },
+          "motion": {
+            "enum": [
+              "low",
+              "high"
+            ],
+            "type": "string",
+            "default": "low",
+            "description": "Motion intensity: `low` (default) for subtler movement or `high` for more dynamic motion."
+          },
+          "prompt": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "description": "Optional text guidance describing motion, subject action, and camera movement, 1 to 4,000 characters. Leave `prompt` empty to animate the starting frame naturally."
+          },
+          "task_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Parent task mode: PoYo task ID of a completed 4-image Midjourney parent task created under the same account within the last 72 hours. Pair with `index`."
+          },
+          "batch_size": {
+            "enum": [
+              1,
+              2,
+              4
+            ],
+            "type": "integer",
+            "default": 1,
+            "description": "Number of approximately 5-second video clips generated per request: `1` (default), `2`, or `4`."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 1,
+            "minItems": 1,
+            "description": "First-frame image mode: exactly 1 publicly accessible HTTP or HTTPS image URL (up to 12 MiB) used as the opening frame. Pass as an array."
+          },
+          "resolution": {
+            "enum": [
+              "480p",
+              "720p"
+            ],
+            "type": "string",
+            "default": "480p",
+            "description": "Output video resolution tier: `480p` (default) or `720p`."
+          },
+          "end_image_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional publicly accessible HTTP or HTTPS URL of a target ending frame image (up to 12 MiB) guiding how the clip finishes."
+          },
+          "enable_safety_checker": {
+            "type": "boolean",
+            "default": true,
+            "description": "Enables content safety checking. Defaults to `true`."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200
+            ],
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "task-unified-1796900000-mj82a1b2"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-10T10:30:00"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "index": 1,
+          "motion": "low",
+          "prompt": "Gentle morning light shifts across the ceramic bowls as steam rises slowly from a freshly poured teacup, subtle slow push-in",
+          "task_id": "task-unified-1796812200-uyujaw3d",
+          "batch_size": 1,
+          "resolution": "480p"
+        },
+        {
+          "motion": "high",
+          "prompt": "Embers swirl across the golden field as the dragon beats its wings overhead and the camera tracks forward toward the knight",
+          "batch_size": 2,
+          "image_urls": [
+            "https://storage.poyo.ai/models/midjourney/examples/mj-imagine-storm-cliff-be2ba9ea5611.png"
+          ],
+          "resolution": "720p"
+        },
+        {
+          "motion": "low",
+          "prompt": "Smooth camera glide out from the sunlit ceramic table toward drifting dandelion seeds in warm afternoon air",
+          "batch_size": 1,
+          "image_urls": [
+            "https://storage.poyo.ai/models/midjourney/examples/mj-imagine-hd-emerald-frog-ffe1459d7f2c.png"
+          ],
+          "resolution": "720p",
+          "end_image_url": "https://storage.poyo.ai/models/midjourney/examples/mj-imagine-storm-cliff-be2ba9ea5611.png"
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "tiered",
+        "unit": "clip",
+        "credits": null,
+        "formula": "resolution_credits[resolution] * batch_size; defaults to 480p (40 credits) x 1 clip",
+        "input_credits": null,
+        "output_credits": null,
+        "resolution_credits": {
+          "480p": 40,
+          "720p": 80
+        }
       },
       "status": "stable"
     },

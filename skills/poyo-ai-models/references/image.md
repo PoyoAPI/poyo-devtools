@@ -1,6 +1,6 @@
 # image
 
-Generated from PoYo Catalog `v1-7c7c94497e7e`. Always call describe before execution.
+Generated from PoYo Catalog `v1-c483eae075dd`. Always call describe before execution.
 
 | Model | Type | Protocols | Description |
 |---|---|---|---|
@@ -36,6 +36,17 @@ Generated from PoYo Catalog `v1-7c7c94497e7e`. Always call describe before execu
 | `mai-image-2.6-flash` | generate |  | Faster, lower-cost Microsoft MAI Image 2.6 Flash for text-to-image, image editing, and multi-image composition with up to 5 reference images and optional web search grounding. |
 | `mai-image-2.7` | generate |  | Microsoft MAI Image 2.7 text-to-image, single-image editing, and multi-image composition with up to 5 reference images, custom sizes up to about 4 megapixels, transparent backgrounds, and PNG, JPEG, or WebP output. |
 | `mai-image-2.7-flash` | generate |  | Faster, lower-cost Microsoft MAI Image 2.7 Flash text-to-image, single-image editing, and multi-image composition with up to 5 reference images, custom sizes up to about 4 megapixels, transparent backgrounds, and PNG, JPEG, or WebP output. |
+| `midjourney` | generate |  | Generate stylized illustrations, editorial photography, anime art, and seamless textures from text prompts or up to 4 reference images across Midjourney versions 5.1 through 8.2 and Niji 6 through 8. Supports Relax, Fast, and Turbo speeds, HD mode, 24-image Draft mode, style/character/depth references, and trailing inline flags. |
+| `midjourney-blend` | generate |  | Merge concepts, colors, and aesthetics from 2 to 4 input images into four cohesive new images in 1:1, 2:3, or 3:2 aspect ratios. |
+| `midjourney-describe` | generate |  | Analyze a single publicly accessible image and return a text description in the structured task output. |
+| `midjourney-edit` | generate |  | Edit or compose 1 to 4 reference images using natural-language prompt instructions across Midjourney versions 8.2, 8.1, and Niji 8. |
+| `midjourney-inpaint` | generate |  | Repaint targeted regions of a selected 1:1 standard Midjourney image using a black-and-white mask (white marks the region to repaint, black preserves) and an optional prompt. |
+| `midjourney-pan` | generate |  | Extend a selected image from a completed standard Midjourney task in one direction (left, right, up, or down) to expand the scene seamlessly. |
+| `midjourney-remix` | generate |  | Re-render a selected image from a completed Midjourney 8.2, 8.1, or Niji 8 parent task with subtle or strong remix strength while keeping the parent prompt. |
+| `midjourney-reroll` | generate |  | Re-run a completed Midjourney generation task with the same prompt and settings to produce four fresh image compositions and a new combined grid. |
+| `midjourney-upscale` | generate |  | Upscale a selected image (index 1 to 4) from a completed Midjourney 8.2, 8.1, 7, or Niji 8 task to 2x high definition using subtle or creative detail enhancement. |
+| `midjourney-variation` | generate |  | Generate four subtle or strong visual variations from a selected image (index 1 to 4) of a completed Midjourney task created within the past 72 hours. |
+| `midjourney-zoom` | generate |  | Expand the canvas outward around a selected image from a completed Midjourney task at 1.5x or 2x zoom ratio while preserving the centered subject. |
 | `minimax-h3-image` | generate |  | The MiniMax H3 Image API generates an image from a prompt or edits up to 16 reference images. It supports 1K, 2K, and 4K output, ten aspect ratios, and custom sizes up to 20 megapixels. |
 | `nano-banana-2-lite` | generate |  | Nano Banana 2 Lite image generation and image editing API |
 | `nano-banana-2-lite-edit` | generate |  | Nano Banana 2 Lite image generation and image editing API |
