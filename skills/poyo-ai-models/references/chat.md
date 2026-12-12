@@ -1,6 +1,6 @@
 # chat
 
-Generated from PoYo Catalog `v1-c483eae075dd`. Always call describe before execution.
+Generated from PoYo Catalog `v1-91b5b2218313`. Always call describe before execution.
 
 | Model | Type | Protocols | Description |
 |---|---|---|---|
@@ -44,6 +44,7 @@ Generated from PoYo Catalog `v1-c483eae075dd`. Always call describe before execu
 | `gpt-6.1-terra` | chat | openai-chat, openai-responses | Run the PoYo GPT-6.1 Terra model. |
 | `gpt-6.2-astra` | chat | openai-chat, openai-responses | Run the PoYo GPT-6.2 Astra model. |
 | `gpt-6.2-sol` | chat | openai-chat, openai-responses | Run the PoYo GPT-6.2 Sol model. |
+| `gpt-6.3-astra` | chat | openai-chat, openai-responses | Use GPT-6.3 Astra for text and image reasoning, coding, and structured output through Chat Completions or Responses. |
 | `grok-4.6` | chat | openai-chat, openai-responses | Run the PoYo grok-4.6 model. |
 | `grok-4.7` | chat | openai-chat | Run the PoYo grok-4.7 model. |
 | `kimi-k3` | chat | openai-chat | Run the PoYo kimi-k3 model. |
