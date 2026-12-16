@@ -1,12 +1,14 @@
 # image
 
-Generated from PoYo Catalog `v1-75da7e81e89e`. Always call describe before execution.
+Generated from PoYo Catalog `v1-6fe50990166d`. Always call describe before execution.
 
 | Model | Type | Protocols | Description |
 |---|---|---|---|
 | `bria-rmbg-3.0` | generate |  | Remove the background from one image and return a transparent PNG at the input size. An optional plain-language prompt chooses what to keep. |
 | `flux-3-klein` | generate |  | Generate 1-4 images from text with 1K, 2K, or 4K output. |
 | `flux-3-klein-edit` | generate |  | Edit or compose 1-10 reference images with 1K, 2K, or 4K output. |
+| `flux-3.1-image` | generate |  | Generate high-fidelity images from text prompts or edit and compose with up to 10 reference images using a single model ID. Supports 1K, 2K, and 4K resolution, 15 aspect ratios including auto, and JPEG or PNG output. |
+| `flux-3.1-image-fast` | generate |  | Fast image generation and multi-reference editing for rapid creative iteration and high-throughput workflows using a single model ID. Supports 1K, 2K, and 4K resolution, 15 aspect ratios including auto, up to 10 reference images, and JPEG or PNG output. |
 | `flux-dev` | generate |  | Flux Dev image generation and single-image editing API |
 | `flux-schnell` | generate |  | Flux Schnell fast text-to-image generation API |
 | `gpt-image-1-edit-official` | generate |  | GPT Image 1.5 Generation and Editing |

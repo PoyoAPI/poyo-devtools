@@ -1,5 +1,5 @@
 {
-  "schema_version": "v1-75da7e81e89e",
+  "schema_version": "v1-6fe50990166d",
   "items": [
     {
       "model_id": "hunyuan-3d/v3.1/pro/image-to-3d",
@@ -2272,6 +2272,390 @@
         "rigging_credits": 40,
         "texture_credits": 80,
         "animation_credits": 24
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "seed3d/v3/image-to-3d",
+      "tool_name": "poyo_seed3d_v3_image_to_3d",
+      "service_type": "generate",
+      "category": "3d",
+      "title": "Seed3D 3.0 Image to 3D",
+      "description": "Generate detailed 3D models from one front-view image and up to five optional multi-view reference images, offering five geometry quality tiers from low to ultra (up to 3,500,000 faces), optional 4K or 8K PBR textures, and export in GLB, OBJ, FBX, USD, USDZ, 3MF, or STL.",
+      "tags": [
+        "3d",
+        "image-to-3d",
+        "multi-view",
+        "pbr"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "image_urls"
+        ],
+        "properties": {
+          "texture": {
+            "type": "boolean",
+            "default": true,
+            "description": "Set to true to generate a textured 3D model with PBR maps, or false to generate an untextured geometry mesh."
+          },
+          "face_count": {
+            "type": "integer",
+            "maximum": 3500000,
+            "minimum": 10000,
+            "description": "Optional target polygon face count within the active geometry_quality range: low 10000-500000, medium 30000-1000000, high 30000-2000000, xhigh 1500000-2500000, ultra 2000000-3500000."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 1,
+            "minItems": 1,
+            "description": "Required list containing exactly one front-view reference image as a publicly accessible HTTP or HTTPS URL (PNG, JPG, JPEG, or WEBP; 300-6000 px per side; aspect ratio 0.4-2.5; up to 30 MB)."
+          },
+          "output_format": {
+            "enum": [
+              "glb",
+              "obj",
+              "fbx",
+              "usd",
+              "usdz",
+              "3mf",
+              "stl"
+            ],
+            "type": "string",
+            "default": "glb",
+            "description": "Output 3D file format. GLB, USDZ, 3MF, and STL deliver a single 3D file; OBJ, FBX, and USD deliver a ZIP archive. STL is available for untextured geometry outputs (texture=false)."
+          },
+          "top_image_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional top-view reference image of the same subject as a publicly accessible HTTP or HTTPS URL (PNG, JPG, JPEG, or WEBP; 300-6000 px per side; aspect ratio 0.4-2.5; up to 30 MB)."
+          },
+          "back_image_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional back-view reference image of the same subject as a publicly accessible HTTP or HTTPS URL (PNG, JPG, JPEG, or WEBP; 300-6000 px per side; aspect ratio 0.4-2.5; up to 30 MB)."
+          },
+          "left_image_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional left-view reference image of the same subject as a publicly accessible HTTP or HTTPS URL (PNG, JPG, JPEG, or WEBP; 300-6000 px per side; aspect ratio 0.4-2.5; up to 30 MB)."
+          },
+          "geometry_detail": {
+            "enum": [
+              "smooth",
+              "micro"
+            ],
+            "type": "string",
+            "description": "Surface detail preset available for high, xhigh, and ultra geometry quality tiers (defaults to micro on those tiers)."
+          },
+          "right_image_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional right-view reference image of the same subject as a publicly accessible HTTP or HTTPS URL (PNG, JPG, JPEG, or WEBP; 300-6000 px per side; aspect ratio 0.4-2.5; up to 30 MB)."
+          },
+          "bottom_image_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional bottom-view reference image of the same subject as a publicly accessible HTTP or HTTPS URL (PNG, JPG, JPEG, or WEBP; 300-6000 px per side; aspect ratio 0.4-2.5; up to 30 MB)."
+          },
+          "geometry_quality": {
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "ultra"
+            ],
+            "type": "string",
+            "default": "medium",
+            "description": "Geometry quality tier controlling structural detail and polygon range: low (10000-500000 faces), medium (30000-1000000 faces), high (30000-2000000 faces), xhigh (1500000-2500000 faces), or ultra (2000000-3500000 faces)."
+          },
+          "texture_resolution": {
+            "enum": [
+              "4k",
+              "8k"
+            ],
+            "type": "string",
+            "default": "4k",
+            "description": "PBR texture resolution applied when texture is true."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200
+            ],
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "task-unified-1797408000-example"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-16T12:00:00"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "image_urls": [
+            "https://storage.poyo.ai/models/seed3d-3-0/examples/seed3d-3-0-stag-front-3dd1c63e7b48.jpg"
+          ]
+        },
+        {
+          "face_count": 500000,
+          "image_urls": [
+            "https://storage.poyo.ai/models/seed3d-3-0/examples/seed3d-3-0-stag-front-3dd1c63e7b48.jpg"
+          ],
+          "output_format": "fbx",
+          "back_image_url": "https://storage.poyo.ai/models/seed3d-3-0/examples/seed3d-3-0-stag-back-0c05987fbc78.jpg",
+          "left_image_url": "https://storage.poyo.ai/models/seed3d-3-0/examples/seed3d-3-0-stag-left-1a83ca179530.jpg",
+          "geometry_detail": "micro",
+          "geometry_quality": "high",
+          "texture_resolution": "8k"
+        },
+        {
+          "texture": false,
+          "face_count": 2500000,
+          "image_urls": [
+            "https://storage.poyo.ai/models/seed3d-3-0/examples/seed3d-3-0-stag-front-3dd1c63e7b48.jpg"
+          ],
+          "output_format": "stl",
+          "geometry_detail": "micro",
+          "geometry_quality": "ultra"
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "parameterized",
+        "unit": "generation",
+        "credits": null,
+        "formula": "geometry_credits[geometry_quality] + (texture_credits[texture_resolution] if texture else 0)",
+        "parameters": {
+          "texture": "Defaults to true (adds PBR texture credits); false generates an untextured geometry mesh at base geometry credits.",
+          "other_options": "Multi-view reference images, geometry_detail, face_count, and output_format keep the same credit rate.",
+          "geometry_quality": "Geometry quality tier: low (33.6), medium (43.2, default), high (81.6), xhigh (100.8), or ultra (436.8).",
+          "texture_resolution": "PBR texture resolution applied when texture is true: 4k (57.6, default) or 8k (86.4)."
+        },
+        "input_credits": null,
+        "output_credits": null,
+        "texture_credits": {
+          "4k": 57.6,
+          "8k": 86.4
+        },
+        "geometry_credits": {
+          "low": 33.6,
+          "high": 81.6,
+          "ultra": 436.8,
+          "xhigh": 100.8,
+          "medium": 43.2
+        }
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "seed3d/v3/texture",
+      "tool_name": "poyo_seed3d_v3_texture",
+      "service_type": "generate",
+      "category": "3d",
+      "title": "Seed3D 3.0 Texture",
+      "description": "Generate 4K or 8K physically consistent PBR textures for an existing GLB 3D mesh from one front-view reference image and up to five optional multi-view reference images, with optional UV preservation and export in GLB, OBJ, FBX, USD, USDZ, or 3MF.",
+      "tags": [
+        "3d",
+        "texture",
+        "pbr",
+        "multi-view"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "mesh_url",
+          "image_urls"
+        ],
+        "properties": {
+          "mesh_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Required publicly accessible HTTP or HTTPS URL of the input GLB mesh to texture (up to 100 MB, 3,500,000 faces, and 30 sub-meshes)."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 1,
+            "minItems": 1,
+            "description": "Required list containing exactly one front-view reference image as a publicly accessible HTTP or HTTPS URL (PNG, JPG, JPEG, or WEBP; 300-6000 px per side; aspect ratio 0.4-2.5; up to 30 MB)."
+          },
+          "preserve_uv": {
+            "type": "boolean",
+            "default": false,
+            "description": "Set to true to preserve the existing UV layout of the input mesh."
+          },
+          "output_format": {
+            "enum": [
+              "glb",
+              "obj",
+              "fbx",
+              "usd",
+              "usdz",
+              "3mf"
+            ],
+            "type": "string",
+            "default": "glb",
+            "description": "Output 3D file format. GLB, USDZ, and 3MF deliver a single 3D file; OBJ, FBX, and USD deliver a ZIP archive."
+          },
+          "top_image_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional top-view reference image of the same subject as a publicly accessible HTTP or HTTPS URL (PNG, JPG, JPEG, or WEBP; 300-6000 px per side; aspect ratio 0.4-2.5; up to 30 MB)."
+          },
+          "back_image_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional back-view reference image of the same subject as a publicly accessible HTTP or HTTPS URL (PNG, JPG, JPEG, or WEBP; 300-6000 px per side; aspect ratio 0.4-2.5; up to 30 MB)."
+          },
+          "left_image_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional left-view reference image of the same subject as a publicly accessible HTTP or HTTPS URL (PNG, JPG, JPEG, or WEBP; 300-6000 px per side; aspect ratio 0.4-2.5; up to 30 MB)."
+          },
+          "right_image_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional right-view reference image of the same subject as a publicly accessible HTTP or HTTPS URL (PNG, JPG, JPEG, or WEBP; 300-6000 px per side; aspect ratio 0.4-2.5; up to 30 MB)."
+          },
+          "bottom_image_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional bottom-view reference image of the same subject as a publicly accessible HTTP or HTTPS URL (PNG, JPG, JPEG, or WEBP; 300-6000 px per side; aspect ratio 0.4-2.5; up to 30 MB)."
+          },
+          "texture_resolution": {
+            "enum": [
+              "4k",
+              "8k"
+            ],
+            "type": "string",
+            "default": "4k",
+            "description": "Target PBR texture map resolution."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200
+            ],
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "task-unified-1797408000-example"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-16T12:00:00"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "mesh_url": "https://storage.poyo.ai/models/seed3d-3-0/examples/s2-low-white-astro-8e55d1b36de0.glb",
+          "image_urls": [
+            "https://storage.poyo.ai/models/seed3d-3-0/examples/seed3d-3-0-astro-front-f87d9c7c8660.jpg"
+          ]
+        },
+        {
+          "mesh_url": "https://storage.poyo.ai/models/seed3d-3-0/examples/s2-low-white-astro-8e55d1b36de0.glb",
+          "image_urls": [
+            "https://storage.poyo.ai/models/seed3d-3-0/examples/seed3d-3-0-astro-front-f87d9c7c8660.jpg"
+          ],
+          "preserve_uv": true,
+          "output_format": "3mf",
+          "texture_resolution": "8k"
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "parameterized",
+        "unit": "generation",
+        "credits": null,
+        "formula": "texture_credits[texture_resolution]",
+        "parameters": {
+          "other_options": "Multi-view reference images, preserve_uv, and output_format keep the same credit rate.",
+          "texture_resolution": "Target PBR texture resolution: 4k (57.6, default) or 8k (86.4)."
+        },
+        "input_credits": null,
+        "output_credits": null,
+        "texture_credits": {
+          "4k": 57.6,
+          "8k": 86.4
+        }
       },
       "status": "stable"
     },
@@ -19181,6 +19565,335 @@
           "1K": 1.8,
           "2K": 2.8,
           "4K": 7.2
+        }
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "flux-3.1-image",
+      "tool_name": "poyo_flux_3_1_image",
+      "service_type": "generate",
+      "category": "image",
+      "title": "FLUX 3.1 Image",
+      "description": "Generate high-fidelity images from text prompts or edit and compose with up to 10 reference images using a single model ID. Supports 1K, 2K, and 4K resolution, 15 aspect ratios including auto, and JPEG or PNG output.",
+      "tags": [
+        "image",
+        "text-to-image",
+        "image-to-image",
+        "image-editing"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "prompt"
+        ],
+        "properties": {
+          "size": {
+            "enum": [
+              "auto",
+              "21:9",
+              "2:1",
+              "16:9",
+              "3:2",
+              "7:5",
+              "4:3",
+              "5:4",
+              "1:1",
+              "4:5",
+              "3:4",
+              "5:7",
+              "2:3",
+              "9:16",
+              "1:2"
+            ],
+            "type": "string",
+            "default": "auto",
+            "description": "Output aspect ratio across 15 presets, including auto (default) and standard landscape, square, and portrait ratios."
+          },
+          "prompt": {
+            "type": "string",
+            "maxLength": 20000,
+            "minLength": 3,
+            "description": "Text prompt describing the image to generate or the edits to apply. Provide 3 to 20,000 characters after trimming leading and trailing whitespace."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "description": "Optional array of 1 to 10 publicly accessible HTTP or HTTPS image URLs (PNG, JPEG, or WebP, at least 256 px per side, up to 20 MB each) for image editing or multi-reference composition. The first image serves as the primary base image."
+          },
+          "resolution": {
+            "enum": [
+              "1K",
+              "2K",
+              "4K"
+            ],
+            "type": "string",
+            "default": "1K",
+            "description": "Output resolution tier: 1K (default), 2K, or 4K."
+          },
+          "output_format": {
+            "enum": [
+              "jpeg",
+              "png"
+            ],
+            "type": "string",
+            "default": "jpeg",
+            "description": "Output image format: jpeg (default) or png."
+          },
+          "enable_safety_checker": {
+            "type": "boolean",
+            "default": true,
+            "description": "Boolean toggle for content safety filtering. Defaults to true."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200
+            ],
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "task-unified-1797350000-flux31img"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-16T08:00:00Z"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "size": "auto",
+          "prompt": "An editorial studio photograph of an architectural travertine vase holding a single white calla lily on a warm oak plinth, directional afternoon window light casting soft geometric shadows across limewash plaster walls",
+          "resolution": "1K",
+          "output_format": "jpeg",
+          "enable_safety_checker": true
+        },
+        {
+          "size": "auto",
+          "prompt": "Place the matte titanium diving watch from image 2 strapped onto the leather-gloved wrist of a motorcyclist gripping the handlebars of the crimson cafe racer from image 1 under the glowing MIDNIGHT BROTH 04 neon sign, preserving both subjects' exact markings and metallic finishes",
+          "image_urls": [
+            "https://storage.poyo.ai/models/flux-3-1-image/examples/flux-3-1-image-quality-1k-tokyo-74a827ee89a4.jpg",
+            "https://storage.poyo.ai/models/flux-3-1-image/examples/flux-3-1-image-fast-1k-watch-efd417689710.jpg"
+          ],
+          "resolution": "2K",
+          "output_format": "png",
+          "enable_safety_checker": true
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "tiered",
+        "unit": "image",
+        "credits": null,
+        "formula": "resolution_credits[resolution]; defaults to 1K (4.8 credits); text-to-image and image editing share the same price",
+        "input_credits": null,
+        "output_credits": null,
+        "resolution_credits": {
+          "1K": 4.8,
+          "2K": 9.6,
+          "4K": 44.8
+        }
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "flux-3.1-image-fast",
+      "tool_name": "poyo_flux_3_1_image_fast",
+      "service_type": "generate",
+      "category": "image",
+      "title": "FLUX 3.1 Image Fast",
+      "description": "Fast image generation and multi-reference editing for rapid creative iteration and high-throughput workflows using a single model ID. Supports 1K, 2K, and 4K resolution, 15 aspect ratios including auto, up to 10 reference images, and JPEG or PNG output.",
+      "tags": [
+        "image",
+        "text-to-image",
+        "image-to-image",
+        "image-editing"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "prompt"
+        ],
+        "properties": {
+          "size": {
+            "enum": [
+              "auto",
+              "21:9",
+              "2:1",
+              "16:9",
+              "3:2",
+              "7:5",
+              "4:3",
+              "5:4",
+              "1:1",
+              "4:5",
+              "3:4",
+              "5:7",
+              "2:3",
+              "9:16",
+              "1:2"
+            ],
+            "type": "string",
+            "default": "auto",
+            "description": "Output aspect ratio across 15 presets, including auto (default) and standard landscape, square, and portrait ratios."
+          },
+          "prompt": {
+            "type": "string",
+            "maxLength": 20000,
+            "minLength": 3,
+            "description": "Text prompt describing the image to generate or the edits to apply. Provide 3 to 20,000 characters after trimming leading and trailing whitespace."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "description": "Optional array of 1 to 10 publicly accessible HTTP or HTTPS image URLs (PNG, JPEG, or WebP, at least 256 px per side, up to 20 MB each) for image editing or multi-reference composition. The first image serves as the primary base image."
+          },
+          "resolution": {
+            "enum": [
+              "1K",
+              "2K",
+              "4K"
+            ],
+            "type": "string",
+            "default": "1K",
+            "description": "Output resolution tier: 1K (default), 2K, or 4K."
+          },
+          "output_format": {
+            "enum": [
+              "jpeg",
+              "png"
+            ],
+            "type": "string",
+            "default": "jpeg",
+            "description": "Output image format: jpeg (default) or png."
+          },
+          "enable_safety_checker": {
+            "type": "boolean",
+            "default": true,
+            "description": "Boolean toggle for content safety filtering. Defaults to true."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200
+            ],
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "task-unified-1797350000-flux31img"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-16T08:00:00Z"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "size": "16:9",
+          "prompt": "A minimalist industrial design sketch and studio render of anodized aluminum wireless headphones resting on brushed concrete, crisp rim lighting, clean product composition",
+          "resolution": "1K",
+          "output_format": "jpeg",
+          "enable_safety_checker": true
+        },
+        {
+          "size": "1:1",
+          "prompt": "Keep the exact titanium diving chronograph case, dial markings, and frozen water splash from the reference image, replace the strap with brushed burnt-orange vulcanized fluororubber, and shift the rim lighting to warm volcanic amber backlight",
+          "image_urls": [
+            "https://storage.poyo.ai/models/flux-3-1-image/examples/flux-3-1-image-fast-1k-watch-efd417689710.jpg"
+          ],
+          "resolution": "2K",
+          "output_format": "jpeg",
+          "enable_safety_checker": true
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "tiered",
+        "unit": "image",
+        "credits": null,
+        "formula": "resolution_credits[resolution]; defaults to 1K (2.4 credits); text-to-image and image editing share the same price",
+        "input_credits": null,
+        "output_credits": null,
+        "resolution_credits": {
+          "1K": 2.4,
+          "2K": 6.4,
+          "4K": 17.6
         }
       },
       "status": "stable"
