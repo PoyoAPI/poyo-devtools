@@ -1,5 +1,5 @@
 {
-  "schema_version": "v1-91b5b2218313",
+  "schema_version": "v1-75da7e81e89e",
   "items": [
     {
       "model_id": "hunyuan-3d/v3.1/pro/image-to-3d",
@@ -46270,6 +46270,239 @@
       "status": "stable"
     },
     {
+      "model_id": "kling-4.5-preview",
+      "tool_name": "poyo_kling_4_5_preview",
+      "service_type": "generate",
+      "category": "video",
+      "title": "Kling 4.5 Preview",
+      "description": "Generate 3 to 45 second videos with synchronized native audio from text or start/end frames, supporting 480p Draft Mode, 1080p, and upgrading completed 480p drafts directly to 1080p.",
+      "tags": [
+        "video"
+      ],
+      "input_schema": {
+        "type": "object",
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "draft_task_id"
+              ]
+            },
+            "else": {
+              "if": {
+                "required": [
+                  "image_urls"
+                ],
+                "properties": {
+                  "image_urls": {
+                    "minItems": 1
+                  }
+                }
+              },
+              "else": {
+                "required": [
+                  "prompt"
+                ],
+                "properties": {
+                  "prompt": {
+                    "pattern": "\\S",
+                    "minLength": 1
+                  }
+                }
+              },
+              "then": {
+                "not": {
+                  "required": [
+                    "aspect_ratio"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "prompt"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "image_urls"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "duration"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "resolution"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "aspect_ratio"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "maxLength": 52000,
+            "description": "Text prompt describing the desired scene, motion, and audio (up to 16,000 tokens). Required for text-to-video; optional for image-to-video."
+          },
+          "duration": {
+            "type": "integer",
+            "default": 10,
+            "maximum": 45,
+            "minimum": 3,
+            "description": "Output video duration in seconds (3 to 45) for text-to-video and image-to-video modes. Defaults to 10."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https?://"
+            },
+            "maxItems": 2,
+            "minItems": 1,
+            "description": "Optional keyframe images for image-to-video: [start_frame] or [start_frame, end_frame]."
+          },
+          "resolution": {
+            "enum": [
+              "480p",
+              "1080p"
+            ],
+            "type": "string",
+            "default": "1080p",
+            "description": "Output video resolution for text-to-video and image-to-video modes. Use 480p for fast, low-cost Draft Mode previews (upgradeable to 1080p via draft_task_id within 7 days) or 1080p for direct full-quality output."
+          },
+          "aspect_ratio": {
+            "enum": [
+              "auto",
+              "16:9",
+              "9:16",
+              "1:1",
+              "4:3",
+              "3:4",
+              "21:9"
+            ],
+            "type": "string",
+            "default": "auto",
+            "description": "Output aspect ratio for text-to-video mode only. Defaults to auto."
+          },
+          "draft_task_id": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1,
+            "description": "PoYo task ID of a completed 480p kling-4.5-preview draft task from the same account created within the past 7 days. Pass draft_task_id by itself to upgrade that exact draft directly to 1080p while preserving its original prompt, frames, duration, and aspect ratio."
+          }
+        },
+        "description": "Generate a video from text, animate a start frame (with an optional end frame), or upgrade a completed 480p draft task directly to 1080p via draft_task_id. Supports 480p Draft Mode and 1080p output, 3 to 45 seconds.",
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "task-unified-1797260000-example"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-15T02:00:00"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "prompt": "A lighthouse keeper climbs a spiral staircase at dusk, lantern in hand, as waves crash against the rocks below and the beam begins to turn.",
+          "duration": 10,
+          "resolution": "1080p",
+          "aspect_ratio": "16:9"
+        },
+        {
+          "prompt": "Quick camera orbit around a cyberpunk street food stall in heavy rain.",
+          "duration": 5,
+          "resolution": "480p",
+          "aspect_ratio": "9:16"
+        },
+        {
+          "prompt": "The camera slowly pushes in as warm evening light spreads across the room.",
+          "duration": 10,
+          "image_urls": [
+            "https://example.com/start.png"
+          ],
+          "resolution": "1080p"
+        },
+        {
+          "duration": 8,
+          "image_urls": [
+            "https://example.com/start.png",
+            "https://example.com/end.png"
+          ],
+          "resolution": "480p"
+        },
+        {
+          "draft_task_id": "task-unified-1797260000-draft480p"
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "parameterized",
+        "unit": "second",
+        "credits": null,
+        "formula": "duration * resolution_credits[resolution]",
+        "parameters": {
+          "duration": "Output video duration in seconds (3 to 45, default 10; inherited from the parent 480p task when using draft_task_id).",
+          "resolution": "480p (Draft Mode) or 1080p (default 1080p; draft_task_id upgrades are billed at 1080p)."
+        },
+        "input_credits": null,
+        "output_credits": null,
+        "resolution_credits": {
+          "480p": 8.8,
+          "1080p": 35.4
+        }
+      },
+      "status": "stable"
+    },
+    {
       "model_id": "kling-avatar-2.0/pro",
       "tool_name": "poyo_kling_avatar_2_0_pro",
       "service_type": "generate",
@@ -48804,7 +49037,7 @@
           "scale": {
             "type": "number",
             "default": 2,
-            "maximum": 8,
+            "maximum": 4,
             "minimum": 1
           },
           "video_url": {

@@ -1,6 +1,6 @@
 # video
 
-Generated from PoYo Catalog `v1-91b5b2218313`. Always call describe before execution.
+Generated from PoYo Catalog `v1-75da7e81e89e`. Always call describe before execution.
 
 | Model | Type | Protocols | Description |
 |---|---|---|---|
@@ -40,6 +40,7 @@ Generated from PoYo Catalog `v1-91b5b2218313`. Always call describe before execu
 | `kling-3.0/4K` | generate |  | Native 4K Video Generation with Kling 3.0/4K |
 | `kling-4.0` | generate |  | Generate videos from text, first and last frames, or visual references, and edit an existing video. |
 | `kling-4.0-flash` | generate |  | Generate fast 720p videos from text, a start frame, or visual references, and edit an existing video. |
+| `kling-4.5-preview` | generate |  | Generate 3 to 45 second videos with synchronized native audio from text or start/end frames, supporting 480p Draft Mode, 1080p, and upgrading completed 480p drafts directly to 1080p. |
 | `kling-avatar-2.0/pro` | generate |  | Audio-driven avatar video generation with Kling Avatar 2.0 Standard and Pro |
 | `kling-avatar-2.0/standard` | generate |  | Audio-driven avatar video generation with Kling Avatar 2.0 Standard and Pro |
 | `kling-o3/4K` | generate |  | Native 4K video generation with Kling O3/4K |
