@@ -1,5 +1,5 @@
 {
-  "schema_version": "v1-6fe50990166d",
+  "schema_version": "v1-61939a426fff",
   "items": [
     {
       "model_id": "hunyuan-3d/v3.1/pro/image-to-3d",
@@ -49213,6 +49213,228 @@
         "resolution_credits": {
           "480p": 40,
           "720p": 80
+        }
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "muse-video-2",
+      "tool_name": "poyo_muse_video_2",
+      "service_type": "generate",
+      "category": "video",
+      "title": "Meta Muse Video 2",
+      "description": "Generate, edit, and continue 4 to 30 second 720p videos with native synchronized audio using Meta Muse Video 2 through a single unified endpoint. Automatically routes by input parameters across text-to-video, single-frame image-to-video, multimodal image and audio reference generation, multi-clip video-to-video editing, and video continuation with ordered @Image1, @Video1, and @Audio1 references and spoken dialogue in double quotes.",
+      "tags": [
+        "video",
+        "text-to-video",
+        "image-to-video",
+        "reference-to-video",
+        "video-to-video",
+        "continue-video",
+        "audio"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "prompt"
+        ],
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Text prompt describing the scene, motion, camera work, sound effects, and spoken dialogue in double quotes. Must contain non-whitespace text. Supports ordered @Image1, @Video1, and @Audio1 references."
+          },
+          "duration": {
+            "type": "integer",
+            "default": 5,
+            "maximum": 30,
+            "minimum": 4,
+            "description": "Output video duration in whole seconds, from 4 to 30. Defaults to 5. When video_url is supplied, specifies the duration of the newly generated continuation segment."
+          },
+          "video_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Video continuation input specifying a publicly accessible HTTP or HTTPS source video URL (at least 4 seconds long; the final 30 seconds are used as context when the source video exceeds 30 seconds). Combinable with reference_image_urls and reference_audio_urls."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 1,
+            "minItems": 1,
+            "description": "Single-frame image-to-video input containing exactly 1 publicly accessible HTTP or HTTPS starting frame image URL. Use exclusively for single-frame image-to-video mode."
+          },
+          "resolution": {
+            "enum": [
+              "720p"
+            ],
+            "type": "string",
+            "default": "720p",
+            "description": "Output video resolution: 720p with native synchronized audio."
+          },
+          "aspect_ratio": {
+            "enum": [
+              "16:9",
+              "9:16",
+              "1:1",
+              "4:3",
+              "3:4",
+              "21:9"
+            ],
+            "type": "string",
+            "description": "Output aspect ratio across six presets: 16:9, 9:16, 1:1, 4:3, 3:4, or 21:9. Defaults to 16:9 for text-to-video and image/audio reference generation; omit when supplying image_urls, reference_video_urls, or video_url to follow the closest supported ratio of the input media."
+          },
+          "reference_audio_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 5,
+            "minItems": 1,
+            "description": "Optional array of 1 to 5 publicly accessible HTTP or HTTPS reference audio URLs referenced in order as @Audio1, @Audio2, and so on (first 30 seconds of each clip used). Usable alone or combined with reference_image_urls, reference_video_urls, or video_url."
+          },
+          "reference_image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "description": "Optional array of 1 to 20 publicly accessible HTTP or HTTPS reference image URLs referenced in order as @Image1, @Image2, and so on. Usable alone or combined with reference_audio_urls, reference_video_urls, or video_url."
+          },
+          "reference_video_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 5,
+            "minItems": 1,
+            "description": "Video-to-video editing input containing 1 to 5 publicly accessible HTTP or HTTPS video URLs referenced in order as @Video1, @Video2, and so on. Each clip must be at least 4 seconds long and total duration across all clips must be 30 seconds or less. Combinable with reference_image_urls and reference_audio_urls."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200,
+              400,
+              401,
+              402,
+              403,
+              404,
+              408,
+              429,
+              500,
+              502,
+              503
+            ],
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started",
+                  "running",
+                  "finished",
+                  "failed"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "task-unified-1797436800-musev2"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-17T09:00:00Z"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "prompt": "A golden retriever trots down a sunlit cobblestone street in Lisbon as a vintage yellow tram clangs past behind it. Soft afternoon wind rustles laundry overhead while a street guitarist plays warm acoustic chords. Smooth handheld tracking shot at eye level.",
+          "duration": 5,
+          "resolution": "720p",
+          "aspect_ratio": "16:9"
+        },
+        {
+          "prompt": "Storm clouds sweep across the coastal cliff as white sea spray surges against the rocks beneath the lighthouse beacon, its warm rotating beam cutting through dusk mist with rolling surf and wind audio.",
+          "duration": 5,
+          "image_urls": [
+            "https://storage.poyo.ai/models/muse-video-2/examples/muse-video-2-input-lighthouse-frame-ecc9faba6242.jpg"
+          ],
+          "resolution": "720p"
+        },
+        {
+          "prompt": "The artisan from @Image1 works carefully at a sunlit wooden bench in a quiet studio, pausing to smile at the camera while speaking in the voice from @Audio1 as a gentle dolly shot glides closer.",
+          "duration": 6,
+          "resolution": "720p",
+          "aspect_ratio": "16:9",
+          "reference_audio_urls": [
+            "https://storage.poyo.ai/models/muse-video-2/examples/muse-video-2-input-artisan-voice-5a0d41bb5c81.mp3"
+          ],
+          "reference_image_urls": [
+            "https://storage.poyo.ai/models/muse-video-2/examples/muse-video-2-input-artisan-portrait-86f41cfa8c93.jpg"
+          ]
+        },
+        {
+          "prompt": "Restyle the stormy seascape from @Video1 into golden-hour autumn twilight with warm amber sunbreaks piercing the dark clouds while preserving the wave motion, camera sway, and crashing ocean audio.",
+          "duration": 5,
+          "resolution": "720p",
+          "reference_video_urls": [
+            "https://storage.poyo.ai/models/muse-video-2/examples/muse-video-2-t2v-north-sea-storm-5s-568baa466444.mp4"
+          ]
+        },
+        {
+          "prompt": "Continue smoothly as the storm swells calm into silver twilight, distant seabirds gliding above the heaving North Sea waves while steady ocean wind softens.",
+          "duration": 5,
+          "video_url": "https://storage.poyo.ai/models/muse-video-2/examples/muse-video-2-t2v-north-sea-storm-5s-568baa466444.mp4",
+          "resolution": "720p"
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "tiered",
+        "unit": "second",
+        "credits": null,
+        "formula": "14.4 * (input_video_seconds + duration)",
+        "parameters": {
+          "duration": "Output video duration in whole seconds, 4 to 30; defaults to 5.",
+          "resolution": "720p output resolution with native synchronized audio included.",
+          "input_video_seconds": "0 for text, single-frame image, and image/audio reference generation; sum of ceiling whole seconds across reference_video_urls (each clip at least 4 seconds, total up to 30 seconds) for video-to-video editing; min(ceil(video_url_seconds), 30) for video continuation (clip at least 4 seconds)."
+        },
+        "input_credits": null,
+        "output_credits": null,
+        "credits_per_second": 14.4,
+        "resolution_credits_per_second": {
+          "720p": 14.4
         }
       },
       "status": "stable"

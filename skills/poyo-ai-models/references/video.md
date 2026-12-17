@@ -1,6 +1,6 @@
 # video
 
-Generated from PoYo Catalog `v1-6fe50990166d`. Always call describe before execution.
+Generated from PoYo Catalog `v1-61939a426fff`. Always call describe before execution.
 
 | Model | Type | Protocols | Description |
 |---|---|---|---|
@@ -50,6 +50,7 @@ Generated from PoYo Catalog `v1-6fe50990166d`. Always call describe before execu
 | `ltx-2.5-pro` | generate |  | Lightricks LTX 2.5 Pro: generate 6-10 second videos with native audio from text or a start/end frame at 720p or 1080p, or drive a 1080p video from 2-10 seconds of audio. |
 | `magi-2` | generate |  | The MAGI-2 API generates a 4–30 second 1080p video with synchronized audio from text, first and last frames, or image, video and audio references. |
 | `midjourney-video` | generate |  | Animate a selected image from a recent Midjourney task or a standalone first-frame image into 1, 2, or 4 approximately 5-second video clips at 480p or 720p with optional motion, prompt, and end-frame guidance. |
+| `muse-video-2` | generate |  | Generate, edit, and continue 4 to 30 second 720p videos with native synchronized audio using Meta Muse Video 2 through a single unified endpoint. Automatically routes by input parameters across text-to-video, single-frame image-to-video, multimodal image and audio reference generation, multi-clip video-to-video editing, and video continuation with ordered @Image1, @Video1, and @Audio1 references and spoken dialogue in double quotes. |
 | `omni-flash` | generate |  | Text, image, and video input generation with Omni Flash |
 | `omnihuman-2.0` | generate |  | Animate one character image with a driving audio track. |
 | `pixverse-v6-max` | generate |  | Generate a 1-15 second video from text or one image, with optional native audio. |
