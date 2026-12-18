@@ -1,6 +1,6 @@
 # video
 
-Generated from PoYo Catalog `v1-f0aa48854a79`. Always call describe before execution.
+Generated from PoYo Catalog `v1-179c74d7d407`. Always call describe before execution.
 
 | Model | Type | Protocols | Description |
 |---|---|---|---|
@@ -54,6 +54,7 @@ Generated from PoYo Catalog `v1-f0aa48854a79`. Always call describe before execu
 | `omni-flash` | generate |  | Text, image, and video input generation with Omni Flash |
 | `omnihuman-2.0` | generate |  | Animate one character image with a driving audio track. |
 | `pixverse-v6-max` | generate |  | Generate a 1-15 second video from text or one image, with optional native audio. |
+| `pixverse-v7` | generate |  | Generate 3 to 60 second videos at 480p, 720p, 1080p, or 2k with optional synchronized native audio using PixVerse V7 through a single unified endpoint. Automatically routes by input parameters across text-to-video, opening-frame image-to-video, and multimodal reference-to-video with up to 30 images, 5 videos, and 5 audio clips addressed via @image1, @video1, and @audio1, plus 0.1-second timeline cues. |
 | `poyo-ai/video-background-removal` | generate |  | Remove or replace the background of a video. |
 | `poyo-ai/video-upscaler` | generate |  | Upscale a video by a configurable scale factor. |
 | `runway-gen-4.5` | generate |  | Text-to-video generation with optional reference image, 5s and 10s durations |

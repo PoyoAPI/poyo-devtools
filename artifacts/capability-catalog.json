@@ -1,5 +1,5 @@
 {
-  "schema_version": "v1-f0aa48854a79",
+  "schema_version": "v1-179c74d7d407",
   "items": [
     {
       "model_id": "hunyuan-3d/v3.1/pro/image-to-3d",
@@ -50040,6 +50040,232 @@
             "audio": 22.4,
             "silent": 17.6
           }
+        }
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "pixverse-v7",
+      "tool_name": "poyo_pixverse_v7",
+      "service_type": "generate",
+      "category": "video",
+      "title": "PixVerse V7",
+      "description": "Generate 3 to 60 second videos at 480p, 720p, 1080p, or 2k with optional synchronized native audio using PixVerse V7 through a single unified endpoint. Automatically routes by input parameters across text-to-video, opening-frame image-to-video, and multimodal reference-to-video with up to 30 images, 5 videos, and 5 audio clips addressed via @image1, @video1, and @audio1, plus 0.1-second timeline cues.",
+      "tags": [
+        "video",
+        "text-to-video",
+        "image-to-video",
+        "reference-to-video",
+        "audio",
+        "2k"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "Scene, subject, motion, camera direction, dialogue, and sound description up to 20,000 characters. Required with non-whitespace text for text-to-video and reference-to-video; optional for image-to-video. Supports 0.1-second timeline cues ([0.5s], [2s-4s]) and ordered media tags (@image1, @video1, @audio1 followed by a space)."
+          },
+          "duration": {
+            "type": "integer",
+            "default": 5,
+            "maximum": 60,
+            "minimum": 3,
+            "description": "Output video duration in whole seconds, from 3 to 60 (default 5)."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 1,
+            "minItems": 1,
+            "description": "Opening-frame image-to-video mode. Exactly 1 publicly accessible HTTP or HTTPS image URL (JPEG, PNG, or WebP, up to 20 MiB, up to 10,000 px per side). The output video follows the aspect ratio of this image."
+          },
+          "resolution": {
+            "enum": [
+              "480p",
+              "720p",
+              "1080p",
+              "2k"
+            ],
+            "type": "string",
+            "default": "720p",
+            "description": "Output resolution tier: 480p, 720p (default), 1080p, or 2k."
+          },
+          "aspect_ratio": {
+            "enum": [
+              "auto",
+              "16:9",
+              "9:16",
+              "4:3",
+              "3:4",
+              "1:1",
+              "3:2",
+              "2:3",
+              "21:9"
+            ],
+            "type": "string",
+            "description": "Output aspect ratio. Text-to-video accepts the eight fixed ratios (16:9, 9:16, 4:3, 3:4, 1:1, 3:2, 2:3, 21:9) with default 16:9. Reference-to-video accepts auto (default) and all eight fixed ratios. Image-to-video derives output proportions from the starting frame in image_urls."
+          },
+          "generate_audio": {
+            "type": "boolean",
+            "default": false,
+            "description": "Set to true to generate synchronized native audio (dialogue, sound effects, ambience, and music) with the video. Defaults to false."
+          },
+          "reference_audio_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 5,
+            "minItems": 1,
+            "description": "Reference-to-video mode paired with at least one image in reference_image_urls or one video in reference_video_urls. From 1 to 5 publicly accessible HTTP or HTTPS audio URLs (MP3, M4A, WAV, or AAC, up to 15 MiB per clip), referenced in order as @audio1, @audio2, and so on in prompt. Each clip must be at least 3 seconds long, with a combined duration of up to 30 seconds."
+          },
+          "reference_image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 30,
+            "minItems": 1,
+            "description": "Reference-to-video mode. From 1 to 30 publicly accessible HTTP or HTTPS image URLs (JPEG, PNG, or WebP, up to 20 MiB, up to 10,000 px per side), referenced in order as @image1, @image2, and so on in prompt."
+          },
+          "reference_video_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 5,
+            "minItems": 1,
+            "description": "Reference-to-video mode. From 1 to 5 publicly accessible HTTP or HTTPS video URLs (MP4 or MOV, up to 50 MiB per clip), referenced in order as @video1, @video2, and so on in prompt. Each clip must be at least 3 seconds long, with a combined duration of up to 30 seconds across all clips."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200,
+              400,
+              401,
+              402,
+              403,
+              404,
+              408,
+              429,
+              500,
+              502,
+              503
+            ],
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started",
+                  "running",
+                  "finished",
+                  "failed"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "task-unified-1797500000-pixversev7"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-17T12:00:00Z"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "prompt": "[0s-2.5s] Low tracking shot skimming rain-slick neon asphalt as a cyber-courier on an electric drift bike rockets through a narrow alley; camera whips tight on her visor as sparks scrape the wall. [2.5s-5.5s] She slams the brake, slides sideways around a stalled delivery van, and shouts, \"Clear the ramp—package is live!\" [5.5s-8s] Fast crane up as she launches off a steel loading ramp over a canal with spray bursting across the lens. Sound: whining electric motor, screeching tires, shouted line in the rain, metallic ramp impact.",
+          "duration": 8,
+          "resolution": "720p",
+          "aspect_ratio": "16:9",
+          "generate_audio": true
+        },
+        {
+          "prompt": "The solar rally car's rear thrusters ignite with a sharp blue crackle as desert dust explodes upward. The car tears forward across the wet salt flats toward an oncoming lightning wall while the camera chases low beside the spinning carbon wheel, then pulls back into a dramatic wide aerial sweep. Sound: turbine ignition roar, gravel whipping the chassis, distant thunder rolling over salt water.",
+          "duration": 5,
+          "image_urls": [
+            "https://storage.poyo.ai/models/pixverse-v7/examples/pixverse-v7-input-solar-rally-car-b8936b81b307.jpg"
+          ],
+          "resolution": "1080p",
+          "generate_audio": true
+        },
+        {
+          "prompt": "Inside @image2 during a howling twilight downpour, @image1 grips the spinning brass telescope wheel as lightning flashes through the dome shutters. Turning sharply toward the camera with rain dripping off the bronze goggles, @image1 delivers the spoken line from @audio1 with urgent expression and tight lip sync. Handheld medium push-in with dramatic lightning rim light. Sound: thunderclap, rain hammering glass, creaking brass gears, clear voice matching @audio1.",
+          "duration": 6,
+          "resolution": "720p",
+          "aspect_ratio": "16:9",
+          "generate_audio": true,
+          "reference_audio_urls": [
+            "https://storage.poyo.ai/models/pixverse-v7/examples/pixverse-v7-input-aviator-voice-810c356b13ba.mp3"
+          ],
+          "reference_image_urls": [
+            "https://storage.poyo.ai/models/pixverse-v7/examples/pixverse-v7-input-aviator-character-da1b118a8ecf.jpg",
+            "https://storage.poyo.ai/models/pixverse-v7/examples/pixverse-v7-input-storm-observatory-249128fa2396.jpg"
+          ]
+        },
+        {
+          "prompt": "Keep the high-speed low-angle camera pursuit and kinetic motion rhythm from @video1, transforming the scene into a midnight volcanic canyon where molten embers drift across obsidian flats as the vehicle surges through billowing ash. Sound: roaring turbine echoing off canyon walls, crackling embers, heavy wind.",
+          "duration": 4,
+          "resolution": "480p",
+          "aspect_ratio": "auto",
+          "generate_audio": true,
+          "reference_video_urls": [
+            "https://storage.poyo.ai/models/pixverse-v7/examples/pixverse-v7-i2v-solar-rally-3s-480p-fd8565bc0fd3.mp4"
+          ]
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "tiered",
+        "unit": "second",
+        "credits": null,
+        "formula": "resolution_credits_per_second[resolution] * (input_video_seconds + duration)",
+        "parameters": {
+          "duration": "Output video duration in whole seconds, 3 to 60; defaults to 5.",
+          "resolution": "480p, 720p (default), 1080p, or 2k; native audio toggle uses the same rate.",
+          "input_video_seconds": "0 for text-to-video, image-to-video, and image/audio reference generation; ceiling of combined actual seconds across reference_video_urls (each clip at least 3 seconds, combined duration up to 30 seconds) when reference videos are supplied."
+        },
+        "input_credits": null,
+        "output_credits": null,
+        "resolution_credits_per_second": {
+          "2k": 42.72,
+          "480p": 5.76,
+          "720p": 11.36,
+          "1080p": 22.72
         }
       },
       "status": "stable"

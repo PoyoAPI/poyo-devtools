@@ -1,6 +1,6 @@
 # img2img
 
-Generated from PoYo Catalog `v1-f0aa48854a79`. Always call describe before execution.
+Generated from PoYo Catalog `v1-179c74d7d407`. Always call describe before execution.
 
 | Model | Type | Protocols | Description |
 |---|---|---|---|
