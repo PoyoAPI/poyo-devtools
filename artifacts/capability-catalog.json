@@ -1,5 +1,5 @@
 {
-  "schema_version": "v1-61939a426fff",
+  "schema_version": "v1-f0aa48854a79",
   "items": [
     {
       "model_id": "hunyuan-3d/v3.1/pro/image-to-3d",
@@ -26685,6 +26685,177 @@
           "4K": 11.2
         },
         "input_image_credits": 0.5
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "muse-image-2",
+      "tool_name": "poyo_muse_image_2",
+      "service_type": "generate",
+      "category": "image",
+      "title": "Meta Muse Image 2",
+      "description": "Generate high-resolution images from text prompts or edit and combine up to 10 reference images using Meta Muse Image 2 through a single unified endpoint. Supports 1K and 2K resolution, 11 aspect ratios including auto, PNG, JPEG, or WebP output, ordered @Image1 through @Image10 references, and in-image typography in double quotes.",
+      "tags": [
+        "image",
+        "text-to-image",
+        "image-to-image",
+        "image-editing"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "prompt"
+        ],
+        "properties": {
+          "size": {
+            "enum": [
+              "auto",
+              "1:1",
+              "16:9",
+              "9:16",
+              "4:3",
+              "3:4",
+              "3:2",
+              "2:3",
+              "4:5",
+              "5:4",
+              "21:9"
+            ],
+            "type": "string",
+            "default": "auto",
+            "description": "Output aspect ratio across 11 presets, defaulting to auto for automatic framing or one of 10 explicit square, landscape, and portrait ratios."
+          },
+          "prompt": {
+            "type": "string",
+            "maxLength": 20000,
+            "minLength": 1,
+            "description": "Text prompt describing the image to generate or the edits to apply (1 to 20,000 characters after trimming leading and trailing whitespace). Supports ordered @Image1 through @Image10 reference tags matching image_urls and double-quoted text for in-image typography."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "description": "Optional array of 1 to 10 publicly accessible HTTP or HTTPS reference image URLs for single-image editing or multi-image composition, mapped sequentially to @Image1 through @Image10 in prompt."
+          },
+          "resolution": {
+            "enum": [
+              "1K",
+              "2K"
+            ],
+            "type": "string",
+            "default": "2K",
+            "description": "Output resolution tier: 1K or 2K. Defaults to 2K. Lowercase inputs (1k, 2k) are normalized to uppercase. When size is auto, the model automatically determines the output aspect ratio and dimensions."
+          },
+          "output_format": {
+            "enum": [
+              "png",
+              "jpeg",
+              "webp"
+            ],
+            "type": "string",
+            "default": "png",
+            "description": "Output image format: png, jpeg, or webp. Defaults to png. The alias jpg is normalized to jpeg."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200,
+              400,
+              401,
+              402,
+              403,
+              404,
+              408,
+              429,
+              500,
+              502,
+              503
+            ],
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started",
+                  "running",
+                  "finished",
+                  "failed"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "task-unified-1797560000-museimg2"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-17T12:00:00Z"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "size": "16:9",
+          "prompt": "Editorial architectural photograph of a sunlit brick coffee roastery on a quiet cobblestone street at morning golden hour, a clean brass signboard above the arched doorway reading \"MUSE ROASTERS\", warm window reflections, medium-format film grain",
+          "resolution": "2K",
+          "output_format": "png"
+        },
+        {
+          "size": "auto",
+          "prompt": "Keep the watchmaker, pose, tools, and sapphire-gear sparks from @Image1, shift the afternoon sunlight to a midnight rainstorm outside the window, and relight the workbench under the warm glow of a green-shaded banker's lamp",
+          "image_urls": [
+            "https://storage.poyo.ai/models/muse-image-2/examples/muse-image-2-watchmaker-2k-af929e86d934.png"
+          ],
+          "resolution": "1K",
+          "output_format": "jpeg"
+        },
+        {
+          "size": "4:3",
+          "prompt": "Place the vermilion-and-cobalt geometric ceramic pitcher from @Image1 onto the lower-right corner of the watchmaker's wooden workbench in @Image2, preserving the watchmaker and tools from @Image2 while matching the warm workshop lighting and natural shadows",
+          "image_urls": [
+            "https://storage.poyo.ai/models/muse-image-2/examples/muse-image-2-kinetic-form-poster-1k-d0e4c994c2a0.jpg",
+            "https://storage.poyo.ai/models/muse-image-2/examples/muse-image-2-watchmaker-2k-af929e86d934.png"
+          ],
+          "resolution": "2K",
+          "output_format": "webp"
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "fixed",
+        "unit": "image",
+        "credits": 1.8,
+        "formula": "1.8 credits per image",
+        "input_credits": null,
+        "output_credits": null
       },
       "status": "stable"
     },

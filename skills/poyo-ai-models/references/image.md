@@ -1,6 +1,6 @@
 # image
 
-Generated from PoYo Catalog `v1-61939a426fff`. Always call describe before execution.
+Generated from PoYo Catalog `v1-f0aa48854a79`. Always call describe before execution.
 
 | Model | Type | Protocols | Description |
 |---|---|---|---|
@@ -50,6 +50,7 @@ Generated from PoYo Catalog `v1-61939a426fff`. Always call describe before execu
 | `midjourney-variation` | generate |  | Generate four subtle or strong visual variations from a selected image (index 1 to 4) of a completed Midjourney task created within the past 72 hours. |
 | `midjourney-zoom` | generate |  | Expand the canvas outward around a selected image from a completed Midjourney task at 1.5x or 2x zoom ratio while preserving the centered subject. |
 | `minimax-h3-image` | generate |  | The MiniMax H3 Image API generates an image from a prompt or edits up to 16 reference images. It supports 1K, 2K, and 4K output, ten aspect ratios, and custom sizes up to 20 megapixels. |
+| `muse-image-2` | generate |  | Generate high-resolution images from text prompts or edit and combine up to 10 reference images using Meta Muse Image 2 through a single unified endpoint. Supports 1K and 2K resolution, 11 aspect ratios including auto, PNG, JPEG, or WebP output, ordered @Image1 through @Image10 references, and in-image typography in double quotes. |
 | `nano-banana-2-lite` | generate |  | Nano Banana 2 Lite image generation and image editing API |
 | `nano-banana-2-lite-edit` | generate |  | Nano Banana 2 Lite image generation and image editing API |
 | `nano-banana-2-official` | generate |  | Next-generation AI image generation powered by Gemini 3.1 Flash Image Preview |
