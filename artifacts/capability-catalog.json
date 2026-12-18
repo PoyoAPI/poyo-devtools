@@ -1,5 +1,5 @@
 {
-  "schema_version": "v1-179c74d7d407",
+  "schema_version": "v1-f12864f045e6",
   "items": [
     {
       "model_id": "hunyuan-3d/v3.1/pro/image-to-3d",
@@ -51570,6 +51570,207 @@
           "720p": {
             "with_video": 25.5,
             "without_video": 41
+          }
+        },
+        "input_credits": null,
+        "output_credits": null
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "seedance-2.6",
+      "tool_name": "poyo_seedance_2_6",
+      "service_type": "generate",
+      "category": "video",
+      "title": "Seedance 2.6",
+      "description": "Generate 4 to 30 second videos at 720p, 1080p, or 4k with optional synchronized native audio using ByteDance Seedance 2.6. Supports text-to-video, first-frame and first-to-last-frame animation, and multimodal reference-to-video with up to 30 images, 10 videos, and 10 audio clips (up to 50 reference files total) addressed as @Image1, @Video1, and @Audio1.",
+      "tags": [
+        "video",
+        "text-to-video",
+        "image-to-video",
+        "reference-to-video",
+        "audio",
+        "4k"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "prompt",
+          "duration"
+        ],
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Text prompt describing the video scene, subject action, camera motion, dialogue, and sound. Refer to reference media in upload order as @Image1, @Video1, and @Audio1."
+          },
+          "duration": {
+            "type": "integer",
+            "maximum": 30,
+            "minimum": 4,
+            "description": "Output video duration in whole seconds, from 4 to 30."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 2,
+            "minItems": 1,
+            "description": "First-frame or first-and-last-frame animation mode. Supply 1 image for opening frame or 2 images in order for opening and closing frames. Publicly accessible HTTP or HTTPS JPEG, PNG, or WebP image URLs, each up to 30 MB. Used in frame mode separately from reference fields."
+          },
+          "resolution": {
+            "enum": [
+              "720p",
+              "1080p",
+              "4k"
+            ],
+            "type": "string",
+            "default": "720p",
+            "description": "Output resolution tier: 720p, 1080p, 4k. Defaults to 720p."
+          },
+          "aspect_ratio": {
+            "enum": [
+              "auto",
+              "21:9",
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16"
+            ],
+            "type": "string",
+            "default": "auto",
+            "description": "Output aspect ratio: auto, 21:9, 16:9, 4:3, 1:1, 3:4, or 9:16. Defaults to auto. When image_urls is provided, use auto to match the starting frame aspect ratio."
+          },
+          "generate_audio": {
+            "type": "boolean",
+            "default": true,
+            "description": "Set to true to generate synchronized native audio (speech, sound effects, ambience, and music) with the video, or false for video-only output. Defaults to true."
+          },
+          "reference_audio_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "description": "Up to 10 publicly accessible HTTP or HTTPS reference audio URLs (MP3 or WAV, each 2 to 30 seconds and up to 15 MB, combined duration up to 30 seconds), paired with reference_image_urls or reference_video_urls and addressed as @Audio1, @Audio2, and so on."
+          },
+          "reference_image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 30,
+            "minItems": 1,
+            "description": "Up to 30 publicly accessible HTTP or HTTPS reference image URLs (JPEG, PNG, or WebP, each up to 30 MB), addressed in order as @Image1, @Image2, and so on."
+          },
+          "reference_video_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "description": "Up to 10 publicly accessible HTTP or HTTPS reference video URLs (MP4 or MOV, each 2 to 30 seconds and up to 200 MB, combined duration up to 30 seconds), addressed in order as @Video1, @Video2, and so on."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "file_url",
+                "file_type"
+              ],
+              "properties": {
+                "file_url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "file_type": {
+                  "enum": [
+                    "video"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "prompt": "Storm-lashed North Sea oil rig helipad at night. A towering black wave slams the steel deck as lightning cracks overhead; a flight marshal in a glowing yellow rain slicker braces against the gale, swings twin red signal wands, and shouts, \"Clear the deck, inbound now!\" Sparks erupt from a snapped deck cable as water explodes across the lens. Low Dutch-angle tracking push into a fast whip-pan toward descending helicopter searchlights. Sound: roaring gale wind, crashing surf thunder, crackling electrical sparks, and heavy rotor thump.",
+          "duration": 4,
+          "resolution": "720p",
+          "aspect_ratio": "16:9",
+          "generate_audio": true
+        },
+        {
+          "prompt": "From the hovering orange rescue helicopter inches above the glacial ridge, the steel hoist winch reels rapidly upward through swirling spindrift snow as the mountaineer in the crimson parka swings cleanly into the open cabin door. The helicopter banks sharply away from the jagged peak into deep cobalt dusk while warm amber cabin light illuminates the rescuer giving a triumphant gloved thumbs-up. Dynamic aerial tracking shot pulling backward and rising with the climb, anamorphic lens flare catching the searchlight.",
+          "duration": 4,
+          "image_urls": [
+            "https://storage.poyo.ai/models/seedance-2-6/examples/seedance-2-6-input-alpine-rescue-start-46641244b3b3.jpg",
+            "https://storage.poyo.ai/models/seedance-2-6/examples/seedance-2-6-input-alpine-rescue-end-93e7c8064ebf.jpg"
+          ],
+          "resolution": "1080p",
+          "aspect_ratio": "auto",
+          "generate_audio": false
+        },
+        {
+          "prompt": "Mirror the dramatic Dutch-angle push-in and intense whip-pan momentum from @Video1 inside a rain-lashed neon clockwork foundry. The female watchmaker from @Image1 slams a brass lever as giant gears erupt with sparks behind her, whips toward the camera with urgent focus, and delivers her spoken line in the exact voice and lip-sync cadence of @Audio1. Sound: clanging giant gears, hissing steam vents, crackling sparks, and crisp voice matching @Audio1.",
+          "duration": 4,
+          "resolution": "720p",
+          "aspect_ratio": "16:9",
+          "generate_audio": true,
+          "reference_audio_urls": [
+            "https://storage.poyo.ai/models/seedance-2-6/examples/seedance-2-6-input-watchmaker-voice-c343b7206444.mp3"
+          ],
+          "reference_image_urls": [
+            "https://storage.poyo.ai/models/seedance-2-6/examples/seedance-2-6-input-watchmaker-character-5fbbd4ded7ec.jpg"
+          ],
+          "reference_video_urls": [
+            "https://storage.poyo.ai/models/seedance-2-6/examples/seedance-2-6-t2v-helipad-storm-4s-720p-696adba53b3a.mp4"
+          ]
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "parameterized",
+        "unit": "second",
+        "credits": null,
+        "formula": "billed_seconds * credit_rules[resolution][video_input_mode]",
+        "parameters": {
+          "resolution": "Defaults to 720p. Options: 720p, 1080p, 4k.",
+          "billed_seconds": "Output duration plus the reference video duration (each clip floored to whole seconds) when reference_video_urls is provided.",
+          "video_input_mode": "with_video when reference_video_urls is non-empty; otherwise without_video."
+        },
+        "credit_rules": {
+          "4k": {
+            "with_video": 124.5,
+            "without_video": 202.2
+          },
+          "720p": {
+            "with_video": 30.3,
+            "without_video": 50.6
+          },
+          "1080p": {
+            "with_video": 74.9,
+            "without_video": 124.5
           }
         },
         "input_credits": null,
