@@ -1,6 +1,6 @@
 # video
 
-Generated from PoYo Catalog `v1-f12864f045e6`. Always call describe before execution.
+Generated from PoYo Catalog `v1-4790cf38acc1`. Always call describe before execution.
 
 | Model | Type | Protocols | Description |
 |---|---|---|---|
@@ -64,6 +64,7 @@ Generated from PoYo Catalog `v1-f12864f045e6`. Always call describe before execu
 | `seedance-2.5` | generate |  | Generate videos with Seedance 2.5 from text, frames, or multimodal references |
 | `seedance-2.5-flash` | generate |  | Generate 4-30 second videos with Seedance 2.5 Flash from text, first and last frames, or image, video, and audio references at 480p or 720p, with synchronized audio. |
 | `seedance-2.6` | generate |  | Generate 4 to 30 second videos at 720p, 1080p, or 4k with optional synchronized native audio using ByteDance Seedance 2.6. Supports text-to-video, first-frame and first-to-last-frame animation, and multimodal reference-to-video with up to 30 images, 10 videos, and 10 audio clips (up to 50 reference files total) addressed as @Image1, @Video1, and @Audio1. |
+| `seedance-2.6-flash` | generate |  | Generate 4 to 30 second videos at 720p or 1080p with optional synchronized native audio using ByteDance Seedance 2.6 Flash. Built for fast, cost-efficient production across text-to-video, first-frame and first-to-last-frame animation, and multimodal reference-to-video with up to 10 images, 5 videos, and 5 audio clips (up to 20 reference files total) addressed as @Image1, @Video1, and @Audio1. |
 | `sync-lipsync-3` | generate |  | Lip-sync an existing video to a new audio track, or turn one image and an audio clip into a talking video, with Sync.so sync-3. Billed per second of output video. |
 | `veo3.1-extend` | generate |  | Extend an existing video with Veo 3.1. |
 | `veo3.1-fast-official` | generate |  | Official VEO 3.1 video generation with duration, audio control, and image-guided modes. |
