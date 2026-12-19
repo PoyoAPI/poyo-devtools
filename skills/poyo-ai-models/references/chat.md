@@ -1,6 +1,6 @@
 # chat
 
-Generated from PoYo Catalog `v1-4790cf38acc1`. Always call describe before execution.
+Generated from PoYo Catalog `v1-13795b6f6065`. Always call describe before execution.
 
 | Model | Type | Protocols | Description |
 |---|---|---|---|
@@ -31,6 +31,7 @@ Generated from PoYo Catalog `v1-4790cf38acc1`. Always call describe before execu
 | `gemini-4-argon` | chat | openai-chat, gemini | Run the PoYo gemini-4-argon model. |
 | `gemini-4-carbon` | chat | openai-chat, gemini | Run the PoYo gemini-4-carbon model. |
 | `gemini-4-neon` | chat | openai-chat, gemini | Run the PoYo gemini-4-neon model. |
+| `gemini-helium` | chat | openai-chat, gemini | Use Gemini Helium for high-efficiency reasoning, coding, multimodal understanding, tool use, and structured output through Chat Completions or Gemini Native. |
 | `gpt-5` | chat | openai-chat, openai-responses | Run the PoYo gpt-5 model. |
 | `gpt-5-6-luna` | chat | openai-responses | Run the PoYo gpt-5-6-luna model. |
 | `gpt-5-6-sol` | chat | openai-responses | Run the PoYo gpt-5-6-sol model. |
