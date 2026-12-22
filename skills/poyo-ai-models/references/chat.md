@@ -1,6 +1,6 @@
 # chat
 
-Generated from PoYo Catalog `v1-13795b6f6065`. Always call describe before execution.
+Generated from PoYo Catalog `v1-2d8de6e0350a`. Always call describe before execution.
 
 | Model | Type | Protocols | Description |
 |---|---|---|---|
@@ -16,9 +16,11 @@ Generated from PoYo Catalog `v1-13795b6f6065`. Always call describe before execu
 | `claude-opus-4-8` | chat | openai-chat, anthropic | Run the PoYo claude-opus-4-8 model. |
 | `claude-opus-5` | chat | openai-chat, anthropic | Run the PoYo claude-opus-5 model. |
 | `claude-opus-5-5` | chat | openai-chat, anthropic | Run the PoYo claude-opus-5-5 model. |
+| `claude-opus-5-6` | chat | openai-chat, anthropic | Claude Opus 5.6 for long-running agentic coding, complex knowledge work, and vision-heavy tasks, with a 1M-token context window and up to 128K output tokens. |
 | `claude-sonnet-4-5-20250929` | chat | openai-chat, anthropic | Run the PoYo claude-sonnet-4-5-20250929 model. |
 | `claude-sonnet-4-6` | chat | openai-chat, anthropic | Run the PoYo claude-sonnet-4-6 model. |
 | `claude-sonnet-5` | chat | openai-chat, anthropic | Run the PoYo claude-sonnet-5 model. |
+| `claude-sonnet-5-6` | chat | openai-chat, anthropic | Claude Sonnet 5.6 combining speed and intelligence for everyday coding, agents, and enterprise knowledge work, with a 1M-token context window and up to 128K output tokens. |
 | `deepseek-flash` | chat | openai-chat, openai-responses, anthropic | Run the PoYo DeepSeek-V4.1-Flash model. |
 | `deepseek-v4-flash` | chat | openai-chat | Run the PoYo deepseek-v4-flash model. |
 | `deepseek-v4-pro` | chat | openai-chat | Run the PoYo deepseek-v4-pro model. |

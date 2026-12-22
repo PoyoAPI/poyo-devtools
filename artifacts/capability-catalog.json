@@ -1,5 +1,5 @@
 {
-  "schema_version": "v1-13795b6f6065",
+  "schema_version": "v1-2d8de6e0350a",
   "items": [
     {
       "model_id": "hunyuan-3d/v3.1/pro/image-to-3d",
@@ -11400,6 +11400,129 @@
       "status": "stable"
     },
     {
+      "model_id": "claude-opus-5-6",
+      "tool_name": "poyo_claude_opus_5_6",
+      "service_type": "chat",
+      "category": "chat",
+      "title": "Claude Opus 5.6",
+      "description": "Claude Opus 5.6 for long-running agentic coding, complex knowledge work, and vision-heavy tasks, with a 1M-token context window and up to 128K output tokens.",
+      "tags": [
+        "chat",
+        "openai-chat",
+        "anthropic",
+        "input:image"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "messages"
+        ],
+        "properties": {
+          "stream": {
+            "type": "boolean",
+            "default": false
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "role",
+                "content"
+              ],
+              "properties": {
+                "role": {
+                  "enum": [
+                    "system",
+                    "user",
+                    "assistant"
+                  ],
+                  "type": "string"
+                },
+                "content": {
+                  "type": "string"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "max_tokens": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "reasoning_effort": {
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "type": "string",
+            "default": "medium"
+          },
+          "max_completion_tokens": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string",
+                "example": "claude-opus-5-6"
+              },
+              "usage": {
+                "type": "object"
+              },
+              "choices": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Reply with exactly OK."
+            }
+          ]
+        }
+      ],
+      "supported_protocols": [
+        "openai-chat",
+        "anthropic"
+      ],
+      "execution_mode": "sync",
+      "supports_streaming": true,
+      "supports_callback": false,
+      "billing": {
+        "type": "token",
+        "unit": "token",
+        "credits": null,
+        "input_credits": 640,
+        "output_credits": 3200
+      },
+      "status": "stable"
+    },
+    {
       "model_id": "claude-sonnet-4-5-20250929",
       "tool_name": "poyo_claude_sonnet_4_5_20250929",
       "service_type": "chat",
@@ -12104,6 +12227,129 @@
         "credits": null,
         "input_credits": 170,
         "output_credits": 855
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "claude-sonnet-5-6",
+      "tool_name": "poyo_claude_sonnet_5_6",
+      "service_type": "chat",
+      "category": "chat",
+      "title": "Claude Sonnet 5.6",
+      "description": "Claude Sonnet 5.6 combining speed and intelligence for everyday coding, agents, and enterprise knowledge work, with a 1M-token context window and up to 128K output tokens.",
+      "tags": [
+        "chat",
+        "openai-chat",
+        "anthropic",
+        "input:image"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "messages"
+        ],
+        "properties": {
+          "stream": {
+            "type": "boolean",
+            "default": false
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "role",
+                "content"
+              ],
+              "properties": {
+                "role": {
+                  "enum": [
+                    "system",
+                    "user",
+                    "assistant"
+                  ],
+                  "type": "string"
+                },
+                "content": {
+                  "type": "string"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "max_tokens": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "reasoning_effort": {
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "type": "string",
+            "default": "medium"
+          },
+          "max_completion_tokens": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string",
+                "example": "claude-sonnet-5-6"
+              },
+              "usage": {
+                "type": "object"
+              },
+              "choices": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Reply with exactly OK."
+            }
+          ]
+        }
+      ],
+      "supported_protocols": [
+        "openai-chat",
+        "anthropic"
+      ],
+      "execution_mode": "sync",
+      "supports_streaming": true,
+      "supports_callback": false,
+      "billing": {
+        "type": "token",
+        "unit": "token",
+        "credits": null,
+        "input_credits": 320,
+        "output_credits": 1600
       },
       "status": "stable"
     },
@@ -21712,13 +21958,11 @@
           },
           "resolution": {
             "enum": [
-              "1K",
-              "2K",
-              "4K"
+              "1K"
             ],
             "type": "string",
             "default": "1K",
-            "description": "Output resolution tier. Defaults to 1K."
+            "description": "Output resolution tier. Defaults to 1K (~1.57MP)."
           }
         },
         "description": "Generate one image, or edit reference images when image_urls is non-empty.",
@@ -21793,12 +22037,10 @@
           "size": "Defaults to 1:1. Supported: auto, 1:1, 16:9, 9:16, 4:3, 3:4, 3:2, 2:3, 5:4, 4:5, 21:9.",
           "version": "Defaults to flare. Supported: flare, sunburst. Version does not change the credit price.",
           "image_urls": "Optional reference image URLs, at most 16. A non-empty list selects editing and is not charged.",
-          "resolution": "Defaults to 1K. Supported: 1K, 2K, 4K."
+          "resolution": "Defaults to 1K. Supported: 1K."
         },
         "price_table": {
-          "1K": 1.7,
-          "2K": 6,
-          "4K": 8
+          "1K": 1.7
         },
         "input_credits": null,
         "output_images": 1,

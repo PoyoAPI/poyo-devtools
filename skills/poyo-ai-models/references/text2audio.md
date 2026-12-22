@@ -1,6 +1,6 @@
 # text2audio
 
-Generated from PoYo Catalog `v1-13795b6f6065`. Always call describe before execution.
+Generated from PoYo Catalog `v1-2d8de6e0350a`. Always call describe before execution.
 
 | Model | Type | Protocols | Description |
 |---|---|---|---|
