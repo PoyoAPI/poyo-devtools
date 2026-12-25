@@ -5,7 +5,7 @@ stdio bridge to the hosted [PoYo MCP server](https://poyo.ai/mcp) at `https://ap
 Get an API key from the [PoYo dashboard](https://poyo.ai/dashboard/api-key). Node.js 20 or later is required.
 
 ```bash
-POYO_API_KEY=... npx @poyoapi/mcp
+POYO_API_KEY=... npx -y @poyoapi/mcp
 ```
 
 Optional filters:

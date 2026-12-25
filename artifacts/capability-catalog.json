@@ -1,5 +1,5 @@
 {
-  "schema_version": "v1-2d8de6e0350a",
+  "schema_version": "v1-f611ed92e6d6",
   "items": [
     {
       "model_id": "hunyuan-3d/v3.1/pro/image-to-3d",
@@ -2660,6 +2660,403 @@
       "status": "stable"
     },
     {
+      "model_id": "tripo3d-h3.0-image-to-3d",
+      "tool_name": "poyo_tripo3d_h3_0_image_to_3d",
+      "service_type": "generate",
+      "category": "3d",
+      "title": "Tripo3D H3.0 Image to 3D",
+      "description": "Generate a 3D model from one image. Triangle mesh up to 1 million faces as GLB, or quad mesh up to 50,000 faces as FBX, with 2K or 4K textures and optional PBR maps.",
+      "tags": [
+        "3d",
+        "image-to-3d"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "image_urls"
+        ],
+        "properties": {
+          "pbr": {
+            "type": "boolean",
+            "default": true,
+            "description": "`true` adds PBR material maps. Applies to textured models."
+          },
+          "quad": {
+            "type": "boolean",
+            "default": false,
+            "description": "`true` returns a quad mesh as an FBX file; `false` returns a triangle mesh as a GLB file."
+          },
+          "texture": {
+            "type": "boolean",
+            "default": true,
+            "description": "`true` returns a textured model; `false` returns the mesh only."
+          },
+          "face_limit": {
+            "type": "integer",
+            "maximum": 1000000,
+            "minimum": 500,
+            "description": "Target face count. Triangle mesh: 20000 to 1000000, default 1000000. Quad mesh (`quad: true`): 500 to 50000, default 10000."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 1,
+            "minItems": 1,
+            "description": "Required for `tripo3d-h3.0-image-to-3d`: exactly 1 image. JPG, PNG or WEBP, each under 20 MB, at publicly accessible HTTP(S) URLs."
+          },
+          "texture_quality": {
+            "enum": [
+              "standard",
+              "detailed"
+            ],
+            "type": "string",
+            "default": "standard",
+            "description": "Texture resolution: `standard` is 2K and `detailed` is 4K. Applies to textured models."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200
+            ],
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "9OTM0HH9LBS63LF0"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-24T12:00:00"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "quad": true,
+          "face_limit": 20000,
+          "image_urls": [
+            "https://storage.poyo.ai/models/meshy-7-1/examples/meshy-single-input-198faf46f5f20931.png"
+          ]
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "parameterized",
+        "unit": "request",
+        "credits": null,
+        "formula": "texture_credits[texture ? texture_quality : 'none'] + (quad ? 9 : 0)",
+        "addon_credits": {
+          "quad_mesh": 9
+        },
+        "input_credits": null,
+        "output_credits": null,
+        "texture_credits": {
+          "none": 36,
+          "detailed": 72,
+          "standard": 54
+        }
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "tripo3d-h3.0-multiview-to-3d",
+      "tool_name": "poyo_tripo3d_h3_0_multiview_to_3d",
+      "service_type": "generate",
+      "category": "3d",
+      "title": "Tripo3D H3.0 Multiview to 3D",
+      "description": "Generate a 3D model from 2 to 4 views of the same object, ordered front, left, back, right. Triangle mesh up to 1 million faces as GLB, or quad mesh up to 50,000 faces as FBX, with 2K or 4K textures and optional PBR maps.",
+      "tags": [
+        "3d",
+        "multiview-to-3d"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "image_urls"
+        ],
+        "properties": {
+          "pbr": {
+            "type": "boolean",
+            "default": true,
+            "description": "`true` adds PBR material maps. Applies to textured models."
+          },
+          "quad": {
+            "type": "boolean",
+            "default": false,
+            "description": "`true` returns a quad mesh as an FBX file; `false` returns a triangle mesh as a GLB file."
+          },
+          "texture": {
+            "type": "boolean",
+            "default": true,
+            "description": "`true` returns a textured model; `false` returns the mesh only."
+          },
+          "face_limit": {
+            "type": "integer",
+            "maximum": 1000000,
+            "minimum": 500,
+            "description": "Target face count. Triangle mesh: 20000 to 1000000, default 1000000. Quad mesh (`quad: true`): 500 to 50000, default 10000."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 4,
+            "minItems": 2,
+            "description": "Required for `tripo3d-h3.0-multiview-to-3d`: 2 to 4 views of the same object. Order: front, left, back, right. The first image is the front view, and each position sets the view of that image, so 2 images are read as front and left, and 3 images as front, left and back. JPG, PNG or WEBP, each under 20 MB, at publicly accessible HTTP(S) URLs."
+          },
+          "texture_quality": {
+            "enum": [
+              "standard",
+              "detailed"
+            ],
+            "type": "string",
+            "default": "standard",
+            "description": "Texture resolution: `standard` is 2K and `detailed` is 4K. Applies to textured models."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200
+            ],
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "9OTM0HH9LBS63LF0"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-24T12:00:00"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "image_urls": [
+            "https://storage.poyo.ai/models/hunyuan-3d-3-6/examples/input-steampunk-owl-front-8ab04096913b.png",
+            "https://storage.poyo.ai/models/hunyuan-3d-3-6/examples/input-steampunk-owl-left-109d9c980a1b.png",
+            "https://storage.poyo.ai/models/hunyuan-3d-3-6/examples/input-steampunk-owl-back-c1f6179c539a.png"
+          ]
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "parameterized",
+        "unit": "request",
+        "credits": null,
+        "formula": "texture_credits[texture ? texture_quality : 'none'] + (quad ? 9 : 0)",
+        "addon_credits": {
+          "quad_mesh": 9
+        },
+        "input_credits": null,
+        "output_credits": null,
+        "texture_credits": {
+          "none": 36,
+          "detailed": 72,
+          "standard": 54
+        }
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "tripo3d-h3.0-text-to-3d",
+      "tool_name": "poyo_tripo3d_h3_0_text_to_3d",
+      "service_type": "generate",
+      "category": "3d",
+      "title": "Tripo3D H3.0 Text to 3D",
+      "description": "Generate a 3D model from a text prompt. Triangle mesh up to 1 million faces as GLB, or quad mesh up to 50,000 faces as FBX, with 2K or 4K textures and optional PBR maps.",
+      "tags": [
+        "3d",
+        "text-to-3d"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "prompt"
+        ],
+        "properties": {
+          "pbr": {
+            "type": "boolean",
+            "default": true,
+            "description": "`true` adds PBR material maps. Applies to textured models."
+          },
+          "quad": {
+            "type": "boolean",
+            "default": false,
+            "description": "`true` returns a quad mesh as an FBX file; `false` returns a triangle mesh as a GLB file."
+          },
+          "prompt": {
+            "type": "string",
+            "maxLength": 1024,
+            "minLength": 1,
+            "description": "Required for `tripo3d-h3.0-text-to-3d`. Description of the object, 1 to 1024 characters with non-whitespace text."
+          },
+          "texture": {
+            "type": "boolean",
+            "default": true,
+            "description": "`true` returns a textured model; `false` returns the mesh only."
+          },
+          "face_limit": {
+            "type": "integer",
+            "maximum": 1000000,
+            "minimum": 500,
+            "description": "Target face count. Triangle mesh: 20000 to 1000000, default 1000000. Quad mesh (`quad: true`): 500 to 50000, default 10000."
+          },
+          "negative_prompt": {
+            "type": "string",
+            "maxLength": 1024,
+            "description": "Text-to-3D. Features to keep out of the model, up to 1024 characters."
+          },
+          "texture_quality": {
+            "enum": [
+              "standard",
+              "detailed"
+            ],
+            "type": "string",
+            "default": "standard",
+            "description": "Texture resolution: `standard` is 2K and `detailed` is 4K. Applies to textured models."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200
+            ],
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "9OTM0HH9LBS63LF0"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-24T12:00:00"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "prompt": "A carved stone garden lantern with moss on the roof tiles",
+          "texture_quality": "detailed"
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "parameterized",
+        "unit": "request",
+        "credits": null,
+        "formula": "texture_credits[texture ? texture_quality : 'none'] + (quad ? 9 : 0)",
+        "addon_credits": {
+          "quad_mesh": 9
+        },
+        "input_credits": null,
+        "output_credits": null,
+        "texture_credits": {
+          "none": 18,
+          "detailed": 54,
+          "standard": 36
+        }
+      },
+      "status": "stable"
+    },
+    {
       "model_id": "tripo3d-h3.1-image-to-3d",
       "tool_name": "poyo_tripo3d_h3_1_image_to_3d",
       "service_type": "generate",
@@ -3161,6 +3558,416 @@
       "status": "stable"
     },
     {
+      "model_id": "tripo3d-h3.5-image-to-3d",
+      "tool_name": "poyo_tripo3d_h3_5_image_to_3d",
+      "service_type": "generate",
+      "category": "3d",
+      "title": "Tripo3D H3.5 Image to 3D",
+      "description": "Generate a high-detail 3D model from one image. Triangle mesh up to 5 million faces, 2K or 4K textures and optional PBR maps, delivered as GLB.",
+      "tags": [
+        "3d",
+        "image-to-3d"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "image_urls"
+        ],
+        "properties": {
+          "pbr": {
+            "type": "boolean",
+            "default": true,
+            "description": "`true` adds PBR material maps. Applies to textured models."
+          },
+          "texture": {
+            "type": "boolean",
+            "default": true,
+            "description": "`true` returns a textured model; `false` returns the mesh only."
+          },
+          "face_limit": {
+            "type": "integer",
+            "maximum": 5000000,
+            "minimum": 500,
+            "description": "Target face count in triangles. `standard` geometry: 500 to 2000000, default 2000000. `detailed` geometry: 500 to 5000000, default 5000000."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 1,
+            "minItems": 1,
+            "description": "Required for `tripo3d-h3.5-image-to-3d`: exactly 1 image. JPG, PNG or WEBP, each under 20 MB, at publicly accessible HTTP(S) URLs."
+          },
+          "texture_quality": {
+            "enum": [
+              "standard",
+              "detailed"
+            ],
+            "type": "string",
+            "default": "standard",
+            "description": "Texture resolution: `standard` is 2K and `detailed` is 4K. Applies to textured models."
+          },
+          "geometry_quality": {
+            "enum": [
+              "standard",
+              "detailed"
+            ],
+            "type": "string",
+            "default": "standard",
+            "description": "Geometry detail. `detailed` produces finer geometry and raises the `face_limit` maximum to 5000000."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200
+            ],
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "9OTM0HH9LBS63LF0"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-24T12:00:00"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "face_limit": 500000,
+          "image_urls": [
+            "https://storage.poyo.ai/models/meshy-7-1/examples/meshy-single-input-198faf46f5f20931.png"
+          ]
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "parameterized",
+        "unit": "request",
+        "credits": null,
+        "formula": "texture_credits[texture ? texture_quality : 'none'] + (geometry_quality == 'detailed' ? 27 : 0)",
+        "addon_credits": {
+          "detailed_geometry": 27
+        },
+        "input_credits": null,
+        "output_credits": null,
+        "texture_credits": {
+          "none": 54,
+          "detailed": 90,
+          "standard": 72
+        }
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "tripo3d-h3.5-multiview-to-3d",
+      "tool_name": "poyo_tripo3d_h3_5_multiview_to_3d",
+      "service_type": "generate",
+      "category": "3d",
+      "title": "Tripo3D H3.5 Multiview to 3D",
+      "description": "Generate a high-detail 3D model from 2 to 4 views of the same object, ordered front, left, back, right. Triangle mesh up to 5 million faces, 2K or 4K textures and optional PBR maps, delivered as GLB.",
+      "tags": [
+        "3d",
+        "multiview-to-3d"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "image_urls"
+        ],
+        "properties": {
+          "pbr": {
+            "type": "boolean",
+            "default": true,
+            "description": "`true` adds PBR material maps. Applies to textured models."
+          },
+          "texture": {
+            "type": "boolean",
+            "default": true,
+            "description": "`true` returns a textured model; `false` returns the mesh only."
+          },
+          "face_limit": {
+            "type": "integer",
+            "maximum": 5000000,
+            "minimum": 500,
+            "description": "Target face count in triangles. `standard` geometry: 500 to 2000000, default 2000000. `detailed` geometry: 500 to 5000000, default 5000000."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 4,
+            "minItems": 2,
+            "description": "Required for `tripo3d-h3.5-multiview-to-3d`: 2 to 4 views of the same object. Order: front, left, back, right. The first image is the front view, and each position sets the view of that image, so 2 images are read as front and left, and 3 images as front, left and back. JPG, PNG or WEBP, each under 20 MB, at publicly accessible HTTP(S) URLs."
+          },
+          "texture_quality": {
+            "enum": [
+              "standard",
+              "detailed"
+            ],
+            "type": "string",
+            "default": "standard",
+            "description": "Texture resolution: `standard` is 2K and `detailed` is 4K. Applies to textured models."
+          },
+          "geometry_quality": {
+            "enum": [
+              "standard",
+              "detailed"
+            ],
+            "type": "string",
+            "default": "standard",
+            "description": "Geometry detail. `detailed` produces finer geometry and raises the `face_limit` maximum to 5000000."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200
+            ],
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "9OTM0HH9LBS63LF0"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-24T12:00:00"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "image_urls": [
+            "https://storage.poyo.ai/models/hunyuan-3d-3-6/examples/input-steampunk-owl-front-8ab04096913b.png",
+            "https://storage.poyo.ai/models/hunyuan-3d-3-6/examples/input-steampunk-owl-left-109d9c980a1b.png",
+            "https://storage.poyo.ai/models/hunyuan-3d-3-6/examples/input-steampunk-owl-back-c1f6179c539a.png"
+          ],
+          "texture_quality": "detailed"
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "parameterized",
+        "unit": "request",
+        "credits": null,
+        "formula": "texture_credits[texture ? texture_quality : 'none'] + (geometry_quality == 'detailed' ? 27 : 0)",
+        "addon_credits": {
+          "detailed_geometry": 27
+        },
+        "input_credits": null,
+        "output_credits": null,
+        "texture_credits": {
+          "none": 54,
+          "detailed": 90,
+          "standard": 72
+        }
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "tripo3d-h3.5-text-to-3d",
+      "tool_name": "poyo_tripo3d_h3_5_text_to_3d",
+      "service_type": "generate",
+      "category": "3d",
+      "title": "Tripo3D H3.5 Text to 3D",
+      "description": "Generate a high-detail 3D model from a text prompt. Triangle mesh up to 5 million faces, 2K or 4K textures and optional PBR maps, delivered as GLB.",
+      "tags": [
+        "3d",
+        "text-to-3d"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "prompt"
+        ],
+        "properties": {
+          "pbr": {
+            "type": "boolean",
+            "default": true,
+            "description": "`true` adds PBR material maps. Applies to textured models."
+          },
+          "prompt": {
+            "type": "string",
+            "maxLength": 1024,
+            "minLength": 1,
+            "description": "Required for `tripo3d-h3.5-text-to-3d`. Description of the object, 1 to 1024 characters with non-whitespace text."
+          },
+          "texture": {
+            "type": "boolean",
+            "default": true,
+            "description": "`true` returns a textured model; `false` returns the mesh only."
+          },
+          "face_limit": {
+            "type": "integer",
+            "maximum": 5000000,
+            "minimum": 500,
+            "description": "Target face count in triangles. `standard` geometry: 500 to 2000000, default 2000000. `detailed` geometry: 500 to 5000000, default 5000000."
+          },
+          "negative_prompt": {
+            "type": "string",
+            "maxLength": 1024,
+            "description": "Text-to-3D. Features to keep out of the model, up to 1024 characters."
+          },
+          "texture_quality": {
+            "enum": [
+              "standard",
+              "detailed"
+            ],
+            "type": "string",
+            "default": "standard",
+            "description": "Texture resolution: `standard` is 2K and `detailed` is 4K. Applies to textured models."
+          },
+          "geometry_quality": {
+            "enum": [
+              "standard",
+              "detailed"
+            ],
+            "type": "string",
+            "default": "standard",
+            "description": "Geometry detail. `detailed` produces finer geometry and raises the `face_limit` maximum to 5000000."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200
+            ],
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "9OTM0HH9LBS63LF0"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-24T12:00:00"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "prompt": "An ornate bronze astrolabe with engraved rings, tiny gears and a weathered patina",
+          "face_limit": 1000000,
+          "texture_quality": "detailed"
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "parameterized",
+        "unit": "request",
+        "credits": null,
+        "formula": "texture_credits[texture ? texture_quality : 'none'] + (geometry_quality == 'detailed' ? 27 : 0)",
+        "addon_credits": {
+          "detailed_geometry": 27
+        },
+        "input_credits": null,
+        "output_credits": null,
+        "texture_credits": {
+          "none": 54,
+          "detailed": 90,
+          "standard": 72
+        }
+      },
+      "status": "stable"
+    },
+    {
       "model_id": "tripo3d-p1-image-to-3d",
       "tool_name": "poyo_tripo3d_p1_image_to_3d",
       "service_type": "generate",
@@ -3276,6 +4083,123 @@
       "status": "stable"
     },
     {
+      "model_id": "tripo3d-p1-multiview-to-3d",
+      "tool_name": "poyo_tripo3d_p1_multiview_to_3d",
+      "service_type": "generate",
+      "category": "3d",
+      "title": "Tripo3D P1 Multiview to 3D",
+      "description": "Generate a low-poly 3D model from 2 to 4 views of the same object, ordered front, left, back, right. Triangle mesh up to 20,000 faces with optional textures and PBR maps, delivered as GLB.",
+      "tags": [
+        "3d",
+        "multiview-to-3d"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "image_urls"
+        ],
+        "properties": {
+          "pbr": {
+            "type": "boolean",
+            "default": true,
+            "description": "`true` adds PBR material maps. Applies to textured models."
+          },
+          "texture": {
+            "type": "boolean",
+            "default": true,
+            "description": "`true` returns a textured model; `false` returns the mesh only."
+          },
+          "face_limit": {
+            "type": "integer",
+            "maximum": 20000,
+            "minimum": 500,
+            "description": "Target face count in triangles, 500 to 20000. Default 5000."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 4,
+            "minItems": 2,
+            "description": "Required for `tripo3d-p1-multiview-to-3d`: 2 to 4 views of the same object. Order: front, left, back, right. The first image is the front view, and each position sets the view of that image, so 2 images are read as front and left, and 3 images as front, left and back. JPG, PNG or WEBP, each under 20 MB, at publicly accessible HTTP(S) URLs."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200
+            ],
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "9OTM0HH9LBS63LF0"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-24T12:00:00"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "texture": true,
+          "face_limit": 10000,
+          "image_urls": [
+            "https://storage.poyo.ai/models/hunyuan-3d-3-6/examples/input-steampunk-owl-front-8ab04096913b.png",
+            "https://storage.poyo.ai/models/hunyuan-3d-3-6/examples/input-steampunk-owl-left-109d9c980a1b.png",
+            "https://storage.poyo.ai/models/hunyuan-3d-3-6/examples/input-steampunk-owl-back-c1f6179c539a.png"
+          ]
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "parameterized",
+        "unit": "request",
+        "credits": null,
+        "formula": "texture_credits[texture ? 'standard' : 'none']",
+        "input_credits": null,
+        "output_credits": null,
+        "texture_credits": {
+          "none": 72,
+          "standard": 90
+        }
+      },
+      "status": "stable"
+    },
+    {
       "model_id": "tripo3d-p1-text-to-3d",
       "tool_name": "poyo_tripo3d_p1_text_to_3d",
       "service_type": "generate",
@@ -3380,12 +4304,366 @@
         "type": "parameterized",
         "unit": "request",
         "credits": null,
-        "formula": "texture ? 70 : 56",
+        "formula": "texture ? 70 : 54",
         "input_credits": null,
         "output_credits": null,
         "texture_credits": {
           "true": 70,
-          "false": 56
+          "false": 54
+        }
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "tripo3d-p2-image-to-3d",
+      "tool_name": "poyo_tripo3d_p2_image_to_3d",
+      "service_type": "generate",
+      "category": "3d",
+      "title": "Tripo3D P2 Image to 3D",
+      "description": "Generate a low-poly 3D model from one image. Triangle mesh up to 50,000 faces as GLB, or quad-dominant mesh up to 25,000 faces as FBX, with optional textures and PBR maps.",
+      "tags": [
+        "3d",
+        "image-to-3d"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "image_urls"
+        ],
+        "properties": {
+          "pbr": {
+            "type": "boolean",
+            "default": true,
+            "description": "`true` adds PBR material maps. Applies to textured models."
+          },
+          "quad": {
+            "type": "boolean",
+            "default": false,
+            "description": "`true` returns a quad-dominant mesh, which mixes quads and triangles, as an FBX file; `false` returns a triangle mesh as a GLB file."
+          },
+          "texture": {
+            "type": "boolean",
+            "default": true,
+            "description": "`true` returns a textured model; `false` returns the mesh only."
+          },
+          "face_limit": {
+            "type": "integer",
+            "maximum": 50000,
+            "minimum": 500,
+            "description": "Target face count. Triangle mesh: 500 to 50000. Quad-dominant mesh (`quad: true`): 500 to 25000. Default 5000 for both."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 1,
+            "minItems": 1,
+            "description": "Required for `tripo3d-p2-image-to-3d`: exactly 1 image. JPG, PNG or WEBP, each under 20 MB, at publicly accessible HTTP(S) URLs."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200
+            ],
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "9OTM0HH9LBS63LF0"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-24T12:00:00"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "quad": true,
+          "face_limit": 10000,
+          "image_urls": [
+            "https://storage.poyo.ai/models/meshy-7-1/examples/meshy-single-input-198faf46f5f20931.png"
+          ]
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "parameterized",
+        "unit": "request",
+        "credits": null,
+        "formula": "texture_credits[texture ? 'standard' : 'none']",
+        "input_credits": null,
+        "output_credits": null,
+        "texture_credits": {
+          "none": 180,
+          "standard": 198
+        }
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "tripo3d-p2-multiview-to-3d",
+      "tool_name": "poyo_tripo3d_p2_multiview_to_3d",
+      "service_type": "generate",
+      "category": "3d",
+      "title": "Tripo3D P2 Multiview to 3D",
+      "description": "Generate a low-poly 3D model from 2 to 4 views of the same object, ordered front, left, back, right. Triangle mesh up to 50,000 faces as GLB, or quad-dominant mesh up to 25,000 faces as FBX, with optional textures and PBR maps.",
+      "tags": [
+        "3d",
+        "multiview-to-3d"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "image_urls"
+        ],
+        "properties": {
+          "pbr": {
+            "type": "boolean",
+            "default": true,
+            "description": "`true` adds PBR material maps. Applies to textured models."
+          },
+          "quad": {
+            "type": "boolean",
+            "default": false,
+            "description": "`true` returns a quad-dominant mesh, which mixes quads and triangles, as an FBX file; `false` returns a triangle mesh as a GLB file."
+          },
+          "texture": {
+            "type": "boolean",
+            "default": true,
+            "description": "`true` returns a textured model; `false` returns the mesh only."
+          },
+          "face_limit": {
+            "type": "integer",
+            "maximum": 50000,
+            "minimum": 500,
+            "description": "Target face count. Triangle mesh: 500 to 50000. Quad-dominant mesh (`quad: true`): 500 to 25000. Default 5000 for both."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 4,
+            "minItems": 2,
+            "description": "Required for `tripo3d-p2-multiview-to-3d`: 2 to 4 views of the same object. Order: front, left, back, right. The first image is the front view, and each position sets the view of that image, so 2 images are read as front and left, and 3 images as front, left and back. JPG, PNG or WEBP, each under 20 MB, at publicly accessible HTTP(S) URLs."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200
+            ],
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "9OTM0HH9LBS63LF0"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-24T12:00:00"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "texture": false,
+          "image_urls": [
+            "https://storage.poyo.ai/models/hunyuan-3d-3-6/examples/input-steampunk-owl-front-8ab04096913b.png",
+            "https://storage.poyo.ai/models/hunyuan-3d-3-6/examples/input-steampunk-owl-left-109d9c980a1b.png",
+            "https://storage.poyo.ai/models/hunyuan-3d-3-6/examples/input-steampunk-owl-back-c1f6179c539a.png"
+          ]
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "parameterized",
+        "unit": "request",
+        "credits": null,
+        "formula": "texture_credits[texture ? 'standard' : 'none']",
+        "input_credits": null,
+        "output_credits": null,
+        "texture_credits": {
+          "none": 180,
+          "standard": 198
+        }
+      },
+      "status": "stable"
+    },
+    {
+      "model_id": "tripo3d-p2-text-to-3d",
+      "tool_name": "poyo_tripo3d_p2_text_to_3d",
+      "service_type": "generate",
+      "category": "3d",
+      "title": "Tripo3D P2 Text to 3D",
+      "description": "Generate a low-poly 3D model from a text prompt. Triangle mesh up to 50,000 faces as GLB, or quad-dominant mesh up to 25,000 faces as FBX, with optional textures and PBR maps.",
+      "tags": [
+        "3d",
+        "text-to-3d"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "prompt"
+        ],
+        "properties": {
+          "pbr": {
+            "type": "boolean",
+            "default": true,
+            "description": "`true` adds PBR material maps. Applies to textured models."
+          },
+          "quad": {
+            "type": "boolean",
+            "default": false,
+            "description": "`true` returns a quad-dominant mesh, which mixes quads and triangles, as an FBX file; `false` returns a triangle mesh as a GLB file."
+          },
+          "prompt": {
+            "type": "string",
+            "maxLength": 1024,
+            "minLength": 1,
+            "description": "Required for `tripo3d-p2-text-to-3d`. Description of the object, 1 to 1024 characters with non-whitespace text."
+          },
+          "texture": {
+            "type": "boolean",
+            "default": true,
+            "description": "`true` returns a textured model; `false` returns the mesh only."
+          },
+          "face_limit": {
+            "type": "integer",
+            "maximum": 50000,
+            "minimum": 500,
+            "description": "Target face count. Triangle mesh: 500 to 50000. Quad-dominant mesh (`quad: true`): 500 to 25000. Default 5000 for both."
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              200
+            ],
+            "type": "integer",
+            "example": 200
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "status",
+              "created_time"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_started"
+                ],
+                "type": "string",
+                "example": "not_started"
+              },
+              "task_id": {
+                "type": "string",
+                "example": "9OTM0HH9LBS63LF0"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-24T12:00:00"
+              }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "prompt": "A low-poly medieval market stall with a striped awning and wooden crates",
+          "face_limit": 8000
+        }
+      ],
+      "supported_protocols": [],
+      "execution_mode": "async",
+      "supports_streaming": false,
+      "supports_callback": true,
+      "billing": {
+        "type": "parameterized",
+        "unit": "request",
+        "credits": null,
+        "formula": "texture_credits[texture ? 'standard' : 'none']",
+        "input_credits": null,
+        "output_credits": null,
+        "texture_credits": {
+          "none": 180,
+          "standard": 198
         }
       },
       "status": "stable"

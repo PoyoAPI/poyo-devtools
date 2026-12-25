@@ -1,6 +1,6 @@
 # Suno workflows
 
-Read this reference together with `text2audio.md` or `audio2audio.md` for every Suno request. The Capability Catalog remains authoritative; call `poyo_describe_model` (or CLI `describe`) before submitting.
+Read this reference together with `text2audio.md` or `audio2audio.md` for every Suno request. The Capability Catalog remains authoritative; call `poyo_get_model_schema` (or CLI `describe`) before submitting.
 
 ## Mashup and Sounds
 

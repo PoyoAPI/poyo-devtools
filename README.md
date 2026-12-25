@@ -13,7 +13,7 @@ Official CLI, stdio MCP bridge, and Agent Skill for [PoYo](https://poyo.ai/), a 
 Claude Code, connecting directly to the hosted MCP server:
 
 ```bash
-claude mcp add --transport http poyo   https://api.poyo.ai/mcp   --header "Authorization: Bearer $POYO_API_KEY"
+claude mcp add --transport http poyo https://api.poyo.ai/mcp --header "Authorization: Bearer $POYO_API_KEY"
 ```
 
 Claude Desktop, Cursor, and other stdio clients:
@@ -39,7 +39,14 @@ As a Claude Code plugin (MCP server plus the `poyo-ai-models` skill):
 
 The plugin reads `POYO_API_KEY` from the environment that starts Claude Code.
 
-Client-specific setup for [Claude](https://docs.poyo.ai/integrations/claude-desktop), [Cursor](https://docs.poyo.ai/integrations/cursor), and [Codex](https://docs.poyo.ai/integrations/codex) is in the docs. See [Connect with MCP](https://docs.poyo.ai/integrations/mcp) for the available tools and filters.
+As an Agent Skill with the PoYo CLI (Claude Code, Codex, Cursor, and other compatible agents):
+
+```bash
+npx -y @poyoapi/cli auth login
+npx skills add PoyoAPI/poyo-devtools --skill poyo-ai-models --agent claude-code --yes
+```
+
+Client-specific setup for [Claude](https://docs.poyo.ai/integrations/claude-desktop), [Cursor](https://docs.poyo.ai/integrations/cursor), and [Codex](https://docs.poyo.ai/integrations/codex) is in the docs. See [Quickstart](https://docs.poyo.ai/integrations/quickstart), [Agent Skill](https://docs.poyo.ai/integrations/skill), and [Connect with MCP](https://docs.poyo.ai/integrations/mcp) for setup details, available tools, and filters.
 
 ## Workspace
 

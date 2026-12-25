@@ -1,6 +1,6 @@
 # video2video
 
-Generated from PoYo Catalog `v1-2d8de6e0350a`. Always call describe before execution.
+Generated from PoYo Catalog `v1-f611ed92e6d6`. Always call describe before execution.
 
 | Model | Type | Protocols | Description |
 |---|---|---|---|

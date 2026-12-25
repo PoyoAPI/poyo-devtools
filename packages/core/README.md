@@ -16,12 +16,12 @@ Node.js 20 or newer is required.
 import {PoyoClient} from "@poyoapi/core";
 
 const client = new PoyoClient({apiKey: process.env.POYO_API_KEY});
-const capability = await client.capability("youtube/videos");
-const task = await client.submit("youtube", "videos", {
-  urls: ["https://www.youtube.com/watch?v=VIDEO_ID"],
+const capability = await client.capability("gpt-image-2");
+const task = await client.submit("gpt-image-2", {
+  prompt: "A mountain lake at sunrise",
+  size: "4:3",
 });
 const completed = await client.waitTask(task.task_id);
-const downloaded = await client.downloadFiles(task.task_id, "./poyo-results");
 ```
 
 
